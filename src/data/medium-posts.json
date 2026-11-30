@@ -1,5 +1,20 @@
 [
   {
+    "title": "Scaling Robots From Zero: What Breaks at 1, 10, 100 and 1,000",
+    "url": "https://rragesh.medium.com/scaling-robots-from-zero-what-breaks-at-1-10-100-and-1-000-2139a13a9507?utm_source=rragesh.github.io&utm_medium=website&utm_campaign=portfolio",
+    "date": "2026-11-30",
+    "displayDate": "Nov 30, 2026",
+    "excerpt": "The first robot is a project.The tenth robot is a product.The hundredth robot is an operations company.The thousandth robot is a logistics business that also writes software.",
+    "topics": [
+      "Physical Ai",
+      "Robotics",
+      "Ci Cd Pipeline",
+      "Deployment"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*scBrqIXezO7g631obG1Hcg.png",
+    "localImage": "medium/44d94b161c1c4d32.webp"
+  },
+  {
     "title": "The Complete Guide to Podman for ROS 2 (2026 Edition): From Zero to Production-Ready Robotics",
     "url": "https://rragesh.medium.com/the-complete-guide-to-podman-for-ros-2-2026-edition-from-zero-to-production-ready-robotics-4ae3dc9fe39a?utm_source=rragesh.github.io&utm_medium=website&utm_campaign=portfolio",
     "date": "2026-05-28",
@@ -82,19 +97,5 @@
     ],
     "image": "https://cdn-images-1.medium.com/max/1024/1*qD27zQeOXNdm9xHlX3PT9A.png",
     "localImage": "medium/3a7a5fecdb48f262.webp"
-  },
-  {
-    "title": "A Robot Demo Day That Broke My Heart (And How It Changed My Deployment Strategy)",
-    "url": "https://rragesh.medium.com/a-robot-demo-day-that-broke-my-heart-and-how-it-changed-my-deployment-strategy-7318fa285160?utm_source=rragesh.github.io&utm_medium=website&utm_campaign=portfolio",
-    "date": "2026-04-27",
-    "displayDate": "Apr 27, 2026",
-    "excerpt": "We were about to run a high-stakes demo for a multi-robot research project. Three autonomous robots were supposed to execute a perfectly coordinated logistics sequence. During the dry…",
-    "topics": [
-      "Robotics",
-      "Programming",
-      "DevOps"
-    ],
-    "image": "https://cdn-images-1.medium.com/max/892/1*yew3GiOGxlEky8BR_t--4A.png",
-    "localImage": "medium/9ffc7d998ee47f66.webp"
   }
 ]
