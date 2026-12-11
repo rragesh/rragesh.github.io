@@ -9,10 +9,19 @@ spec.loader.exec_module(publication)
 BASE = publication.CANONICAL
 
 
-def page(canonical=BASE, kind='ProfilePage'):
+def page(canonical=BASE, kind='ProfilePage', person_overrides=None):
+    person = {
+        '@type': 'Person',
+        '@id': BASE + '#ragesh',
+        'name': 'Ragesh Ramachandran',
+        'jobTitle': 'Robotics Engineer & Founder',
+        'sameAs': [publication.LINKEDIN, publication.MEDIUM],
+    }
+    if person_overrides is not None:
+        person.update(person_overrides)
     graph = {'@graph': [
         {'@type': kind},
-        {'@type': 'Person', '@id': BASE + '#ragesh'}
+        person,
     ]}
     return f'<link rel="canonical" href="{canonical}"><meta name="description" content="Robotics deployment"><meta property="og:url" content="{canonical}"><script type="application/ld+json">{json.dumps(graph)}</script>'
 
@@ -24,6 +33,10 @@ class PublicationTests(unittest.TestCase):
 
     def test_accepts_published_profile(self):
         self.assertEqual(publication.validate_html(page(), BASE), [])
+
+    def test_requires_person_job_title_and_sameas(self):
+        errors = publication.validate_html(page(person_overrides={'jobTitle': ''}), BASE)
+        self.assertIn('Person structured data missing jobTitle or LinkedIn/Medium sameAs links', errors)
 
     def test_accepts_journey_profile(self):
         for route in ('about.html', 'how-i-work.html'):
@@ -52,6 +65,30 @@ class PublicationTests(unittest.TestCase):
     def test_rejects_wrong_domain_canonical(self):
         errors = publication.validate_html(page('https://example.com/'), BASE)
         self.assertIn('canonical URL missing or incorrect', errors)
+
+    def test_resolves_sitemap_index(self):
+        index_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            f'<sitemap><loc>{BASE}sitemap-0.xml</loc></sitemap>'
+            '</sitemapindex>'
+        )
+        child_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            f'<url><loc>{BASE}</loc></url>'
+            f'<url><loc>{BASE}about.html</loc></url>'
+            '</urlset>'
+        )
+        fetched = []
+
+        def fake_fetch(url):
+            fetched.append(url)
+            return child_xml, {}
+
+        urls = publication.resolve_sitemap_urls(index_xml, 'http://localhost:4321/', fetch_fn=fake_fetch)
+        self.assertEqual(urls, [BASE, BASE + 'about.html'])
+        self.assertEqual(fetched, ['http://localhost:4321/sitemap-0.xml'])
 
 
 if __name__ == '__main__':

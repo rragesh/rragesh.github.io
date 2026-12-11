@@ -3,7 +3,7 @@
     "key": "home",
     "file": "index.html",
     "title": "Ragesh Ramachandran | Robotics Engineer & Founder",
-    "description": "Ragesh Ramachandran builds dependable systems for robotics and physical AI. Explore his story, work, writing, and people-first approach to engineering.",
+    "description": "Ragesh Ramachandran — Robotics Engineer & Founder of Robotair. Dependable systems for robotics and physical AI, ROS 2 fleets, and people-first DevOps.",
     "bodyClass": "consulting-page entry-page",
     "image": "img/optimized/ragesh-roscon-2023-social.jpg",
     "imageAlt": "Ragesh Ramachandran speaking at ROSCon India 2023",
@@ -22,55 +22,11 @@
         "@type": "ProfilePage",
         "@id": "https://rragesh.github.io/#profile",
         "url": "https://rragesh.github.io/",
-        "name": "Ragesh Ramachandran — Robotics engineer and founder",
+        "name": "Ragesh Ramachandran — Robotics Engineer & Founder",
         "mainEntity": {
           "@id": "https://rragesh.github.io/#ragesh"
         },
         "inLanguage": "en"
-      },
-      {
-        "@type": "Person",
-        "@id": "https://rragesh.github.io/#ragesh",
-        "name": "Ragesh Ramachandran",
-        "givenName": "Ragesh",
-        "familyName": "Ramachandran",
-        "url": "https://rragesh.github.io/",
-        "image": "https://rragesh.github.io/img/optimized/ragesh-roscon-2023.webp",
-        "mainEntityOfPage": {
-          "@id": "https://rragesh.github.io/#profile"
-        },
-        "description": "Robotics engineer with 10+ years of experience spanning planetary rovers, industrial robot fleets, and software-factory infrastructure. Founder of Robotair, with deployment experience at NODE Robotics and robotics research and integration at Fraunhofer IPA and ROS-Industrial.",
-        "knowsAbout": [
-          "Robotics DevOps",
-          "Physical AI deployment",
-          "Robot fleet operations",
-          "ROS",
-          "ROS 2",
-          "CI/CD",
-          "OTA updates",
-          "Robot observability",
-          "Incident response",
-          "On-premise and cloud infrastructure",
-          "Ansible",
-          "GitLab CI/CD",
-          "Autonomous mobile robots",
-          "Automated guided vehicles"
-        ],
-        "sameAs": [
-          "https://www.linkedin.com/in/ragesh-ramachandran/",
-          "https://rragesh.medium.com/",
-          "https://github.com/EnigmaRagesh"
-        ]
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://rragesh.github.io/#robotair",
-        "name": "Robotair",
-        "url": "https://robotair.io/",
-        "founder": {
-          "@id": "https://rragesh.github.io/#ragesh"
-        },
-        "description": "A robotics DevOps infrastructure layer for application packaging, over-the-air updates, and monitoring."
       }
     ]
   },
@@ -78,7 +34,7 @@
     "key": "story",
     "file": "about.html",
     "title": "My Story | Ragesh Ramachandran",
-    "description": "From a rover team in Kerala to software infrastructure for defense robotics. Ragesh Ramachandran’s story of engineering, company-building, and deployment at scale.",
+    "description": "From a rover team in Kerala to defense robotics infrastructure: Ragesh Ramachandran’s story of engineering, founding Robotair, and fleets at scale.",
     "bodyClass": "journey-page",
     "image": "img/optimized/roveruk.webp",
     "imageAlt": "Phoenix II, the planetary rover built for the 2016 United Kingdom Rover Challenge",
@@ -93,18 +49,6 @@
           "@id": "https://rragesh.github.io/#ragesh"
         },
         "inLanguage": "en"
-      },
-      {
-        "@type": "Person",
-        "@id": "https://rragesh.github.io/#ragesh",
-        "name": "Ragesh Ramachandran",
-        "url": "https://rragesh.github.io/",
-        "image": "https://rragesh.github.io/img/optimized/ragesh-roscon-2023.webp",
-        "description": "Robotics engineer working across robot systems, production deployment, release infrastructure, and operational reliability.",
-        "sameAs": [
-          "https://www.linkedin.com/in/ragesh-ramachandran/",
-          "https://rragesh.medium.com/"
-        ]
       }
     ]
   },
@@ -129,50 +73,6 @@
         "hasPart": {
           "@id": "https://rragesh.github.io/work.html#faq"
         }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://rragesh.github.io/#ragesh",
-        "name": "Ragesh Ramachandran",
-        "givenName": "Ragesh",
-        "familyName": "Ramachandran",
-        "url": "https://rragesh.github.io/",
-        "image": "https://rragesh.github.io/img/optimized/ragesh-roscon-2023.webp",
-        "mainEntityOfPage": {
-          "@id": "https://rragesh.github.io/#profile"
-        },
-        "description": "Robotics engineer with 10+ years of experience spanning planetary rovers, industrial robot fleets, and software-factory infrastructure. Founder of Robotair, with deployment experience at NODE Robotics and robotics research and integration at Fraunhofer IPA and ROS-Industrial.",
-        "knowsAbout": [
-          "Robotics DevOps",
-          "Physical AI deployment",
-          "Robot fleet operations",
-          "ROS",
-          "ROS 2",
-          "CI/CD",
-          "OTA updates",
-          "Robot observability",
-          "Incident response",
-          "On-premise and cloud infrastructure",
-          "Ansible",
-          "GitLab CI/CD",
-          "Autonomous mobile robots",
-          "Automated guided vehicles"
-        ],
-        "sameAs": [
-          "https://www.linkedin.com/in/ragesh-ramachandran/",
-          "https://rragesh.medium.com/",
-          "https://github.com/EnigmaRagesh"
-        ]
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://rragesh.github.io/#robotair",
-        "name": "Robotair",
-        "url": "https://robotair.io/",
-        "founder": {
-          "@id": "https://rragesh.github.io/#ragesh"
-        },
-        "description": "A robotics DevOps infrastructure layer for application packaging, over-the-air updates, and monitoring."
       },
       {
         "@type": "Service",
@@ -250,7 +150,7 @@
     "key": "writing",
     "file": "writing.html",
     "title": "Writing & Learning | Ragesh Ramachandran",
-    "description": "Read Ragesh Ramachandran’s Medium articles, engineering notes, and ROSCon talk on ROS 2, deployment, containers, and operating robot fleets.",
+    "description": "Read Ragesh Ramachandran’s Medium articles, engineering notes, and ROSCon India talk on ROS 2, Linux, containers, CI/CD, and operating robot fleets.",
     "bodyClass": "content-page writing-page",
     "image": "img/optimized/ragesh-roscon-2023-social.jpg",
     "imageAlt": "Ragesh Ramachandran speaking at ROSCon India 2023",
@@ -263,40 +163,6 @@
         "about": {
           "@id": "https://rragesh.github.io/#ragesh"
         }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://rragesh.github.io/#ragesh",
-        "name": "Ragesh Ramachandran",
-        "givenName": "Ragesh",
-        "familyName": "Ramachandran",
-        "url": "https://rragesh.github.io/",
-        "image": "https://rragesh.github.io/img/optimized/ragesh-roscon-2023.webp",
-        "mainEntityOfPage": {
-          "@id": "https://rragesh.github.io/#profile"
-        },
-        "description": "Robotics engineer with 10+ years of experience spanning planetary rovers, industrial robot fleets, and software-factory infrastructure. Founder of Robotair, with deployment experience at NODE Robotics and robotics research and integration at Fraunhofer IPA and ROS-Industrial.",
-        "knowsAbout": [
-          "Robotics DevOps",
-          "Physical AI deployment",
-          "Robot fleet operations",
-          "ROS",
-          "ROS 2",
-          "CI/CD",
-          "OTA updates",
-          "Robot observability",
-          "Incident response",
-          "On-premise and cloud infrastructure",
-          "Ansible",
-          "GitLab CI/CD",
-          "Autonomous mobile robots",
-          "Automated guided vehicles"
-        ],
-        "sameAs": [
-          "https://www.linkedin.com/in/ragesh-ramachandran/",
-          "https://rragesh.medium.com/",
-          "https://github.com/EnigmaRagesh"
-        ]
       },
       {
         "@type": "Article",
@@ -328,7 +194,7 @@
     "key": "approach",
     "file": "how-i-work.html",
     "title": "How I Work | Ragesh Ramachandran",
-    "description": "Ragesh Ramachandran’s working principles: autonomy, trust, direct communication, accountability, fast learning, simplicity, first principles, and lasting leverage.",
+    "description": "Ragesh Ramachandran’s working principles: people-first DevOps, autonomy, trust, direct communication, simplicity, first principles, and lasting leverage.",
     "bodyClass": "journey-page approach-page",
     "image": "img/optimized/ragesh-roscon-2023-social.jpg",
     "imageAlt": "Ragesh Ramachandran speaking at ROSCon India 2023",
@@ -341,18 +207,6 @@
         "description": "Ragesh’s self-described working principles, communication preferences, and team fit: high ownership, trust, a high quality bar, first-principles thinking, and evidence-led learning.",
         "mainEntity": { "@id": "https://rragesh.github.io/#ragesh" },
         "inLanguage": "en"
-      },
-      {
-        "@type": "Person",
-        "@id": "https://rragesh.github.io/#ragesh",
-        "name": "Ragesh Ramachandran",
-        "url": "https://rragesh.github.io/",
-        "image": "https://rragesh.github.io/img/optimized/ragesh-roscon-2023.webp",
-        "description": "Robotics engineer and founder who values autonomy, trust, direct communication, accountability, fast learning, simplicity, first-principles thinking, and optimistic contrarianism.",
-        "sameAs": [
-          "https://www.linkedin.com/in/ragesh-ramachandran/",
-          "https://rragesh.medium.com/"
-        ]
       }
     ]
   }

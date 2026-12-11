@@ -39,6 +39,8 @@ class Page(HTMLParser):
         self.links = []
         self.ids = set()
         self.h1 = 0
+        self.in_h1 = False
+        self.h1_parts = []
         self.errors = []
         self.meta = {}
         self.canonical = []
@@ -127,6 +129,7 @@ class Page(HTMLParser):
                     self.errors.append(f'Link must stay in the current tab: {href}')
         if tag == 'h1':
             self.h1 += 1
+            self.in_h1 = True
         if 'id' in attrs:
             if attrs['id'] in self.ids:
                 self.errors.append(f"Duplicate ID: {attrs['id']}")
@@ -142,12 +145,16 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.in_title:
             self.title.append(data)
+        if self.in_h1:
+            self.h1_parts.append(data)
         if self.schema_parts is not None:
             self.schema_parts.append(data)
         elif self.in_body and not self.hidden_depth:
             self.visible.append(data)
 
     def handle_endtag(self, tag):
+        if tag == 'h1':
+            self.in_h1 = False
         if tag == 'section' and self.section_ids:
             self.section_ids.pop()
             self.section_classes.pop()
@@ -240,6 +247,8 @@ def check(dist):
             page.errors.append(f'Expected one canonical URL: {expected}')
         if not page.meta.get('description'):
             page.errors.append('Missing meta description')
+        elif not (140 <= len(description) <= 160):
+            page.errors.append(f'Meta description must be 140–160 characters, got {len(description)}')
         if 'noindex' in page.meta.get('robots', ''):
             page.errors.append('A published portfolio page must be indexable')
         for key in ('og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'twitter:card'):
@@ -254,6 +263,19 @@ def check(dist):
         if not any(urlsplit(asset).path.startswith('/_astro/') and asset.endswith('.css') for asset in page.assets):
             page.errors.append('Page must load the bundled stylesheet from /_astro/')
         nodes = graph_nodes(page)
+        page_person = next((node for node in nodes if node.get('@type') == 'Person' and node.get('@id') == BASE + '#ragesh'), {})
+        same_as = page_person.get('sameAs', [])
+        if (
+            page_person.get('name') != 'Ragesh Ramachandran'
+            or not page_person.get('jobTitle')
+            or page_person.get('affiliation', {}).get('@id') != BASE + '#robotair'
+            or LINKEDIN not in same_as
+            or MEDIUM not in same_as
+        ):
+            page.errors.append('Page <head> must embed complete Person JSON-LD (name, jobTitle, Robotair affiliation, LinkedIn & Medium sameAs)')
+        page_robotair = next((node for node in nodes if node.get('@type') == 'Organization' and node.get('@id') == BASE + '#robotair'), {})
+        if page_robotair.get('name') != 'Robotair' or page_robotair.get('founder', {}).get('@id') != BASE + '#ragesh':
+            page.errors.append('Page <head> must embed Robotair Organization JSON-LD linked to Ragesh as founder')
         if in_projects:
             chapter = project_index.get(path.stem, {}).get('storyChapter')
             if chapter not in ('origins', 'control'):
@@ -283,9 +305,19 @@ def check(dist):
     def page_at(name):
         return pages.get((dist / name).resolve(), Page(dist / name))
 
+    medium_posts = json.loads((DATA / 'medium-posts.json').read_text())
     home = page_at('index.html')
-    if home.section_count != 1 or home.article_count:
-        errors.append('Homepage must contain only the introductory hero, with content on dedicated pages')
+    home_h1 = ' '.join(''.join(home.h1_parts).split())
+    if 'Ragesh Ramachandran' not in home_h1 or 'Robotics Engineer & Founder' not in home_h1:
+        errors.append('Homepage h1 must include full name and primary role (Ragesh Ramachandran — Robotics Engineer & Founder)')
+    if home.section_count != 3 or 'specialties' not in home.ids or 'recent-writing' not in home.ids:
+        errors.append('Homepage must include the hero, core specialties section, and recent writing section')
+    if home.article_count != min(3, len(medium_posts)):
+        errors.append('Homepage must feature the 3 most recent Medium articles')
+    home_visible = ' '.join(' '.join(home.visible).split()).lower()
+    for keyword in ('ros 2', 'robotics middleware', 'autonomous fleets', 'defense robotics', 'robotair'):
+        if keyword not in home_visible:
+            errors.append(f'Homepage copy missing expected specialty keyword: {keyword}')
     if home.primary_links != ['/about.html']:
         errors.append('Homepage must start the reading path with My story')
     for current, following in [('about.html', '/work.html'), ('work.html', '/how-i-work.html'), ('how-i-work.html', '/writing.html')]:
@@ -295,7 +327,7 @@ def check(dist):
     writing = page_at('writing.html')
     if writing.connection_links != [MEDIUM, LINKEDIN]:
         errors.append('Writing must end with Medium subscription and LinkedIn connection destinations')
-    if writing.article_count != len(json.loads((DATA / 'medium-posts.json').read_text())):
+    if writing.article_count != len(medium_posts):
         errors.append('Writing page must contain every cached Medium preview')
     work_page = page_at('work.html')
     story_page = page_at('about.html')
@@ -357,10 +389,19 @@ def check(dist):
         urls = [url for url in urls if not url.startswith(('data:', '#'))]
         errors.extend(f'{path.relative_to(dist)}: {error}' for error in local_url_errors(dist, path, urls, pages))
 
+    ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
     locations = []
     try:
-        sitemap = ET.parse(dist / 'sitemap.xml')
-        locations = [node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        sitemap_index = ET.parse(dist / 'sitemap-index.xml')
+        child_sitemaps = [node.text for node in sitemap_index.findall('.//sm:sitemap/sm:loc', ns)]
+        if child_sitemaps != [BASE + 'sitemap-0.xml']:
+            errors.append('sitemap-index.xml must reference sitemap-0.xml on the canonical domain')
+        sitemap_zero = ET.parse(dist / 'sitemap-0.xml')
+        locations = [node.text for node in sitemap_zero.findall('.//sm:url/sm:loc', ns)]
+        legacy_sitemap = ET.parse(dist / 'sitemap.xml')
+        legacy_locations = [node.text for node in legacy_sitemap.findall('.//sm:url/sm:loc', ns)]
+        if legacy_locations != locations:
+            errors.append('sitemap.xml must match @astrojs/sitemap output in sitemap-0.xml')
     except (OSError, ET.ParseError) as error:
         errors.append(f'Sitemap missing or invalid: {error}')
     expected_locations = {page.canonical[0] for page in pages.values() if len(page.canonical) == 1}
@@ -369,8 +410,8 @@ def check(dist):
     robots = RobotFileParser()
     robots_path = dist / 'robots.txt'
     robots.parse(robots_path.read_text().splitlines() if robots_path.is_file() else [])
-    if robots.site_maps() != [BASE + 'sitemap.xml']:
-        errors.append('robots.txt must advertise the canonical sitemap')
+    if robots.site_maps() != [BASE + 'sitemap-index.xml']:
+        errors.append('robots.txt must advertise the canonical sitemap-index.xml')
     assets = sorted({BASE + urlsplit(asset).path.lstrip('/') for page in pages.values() for asset in page.assets if not urlsplit(asset).netloc})
     for agent in ('Googlebot', 'bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'):
         for url in [*locations, *assets]:
@@ -389,7 +430,7 @@ def main():
     errors, count = check(dist)
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'Checked {count} built pages in {dist}: navigation, links, bundled assets, hero-only home, visible writing/projects, metadata, schema, sitemap, robots, published files, and profile cleanup passed.')
+    print(f'Checked {count} built pages in {dist}: navigation, links, bundled assets, home SEO sections, visible writing/projects, metadata, schema, sitemap, robots, published files, and profile cleanup passed.')
 
 
 if __name__ == '__main__':
