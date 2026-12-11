@@ -263,6 +263,13 @@ p {
   color: var(--muted);
   font-size: 14px;
 }
+.talk-summary {
+  border-top: 1px solid var(--line);
+  padding-block: 24px;
+}
+.talk-summary h2 {
+  font-size: 26px;
+}
 .talk-summary p {
   margin-top: 10px;
   font-size: 16px;
@@ -882,6 +889,61 @@ figcaption span {
   border-radius: 6px;
   margin-block: 30px;
 }
+.talk-page .project-video {
+  background-position: center;
+  background-size: cover;
+  margin-bottom: 8px;
+  scroll-margin-top: 16px;
+}
+.watch-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-bottom: 36px;
+}
+.talk-page .project-section :is(ul, ol) {
+  padding-inline-start: 1.4em;
+  margin-block: 12px 0;
+}
+.talk-page .project-section h3 {
+  font-size: 22px;
+  margin-top: 28px;
+}
+.talk-page .project-section li + li {
+  margin-top: 8px;
+}
+.talk-page .talk-chapters ol {
+  list-style: none;
+  padding-inline-start: 0;
+  border-top: 1px solid var(--line);
+}
+.talk-page .talk-chapters li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-top: 0;
+}
+.talk-chapters a {
+  display: block;
+  padding-block: 8px;
+}
+.chapter-time {
+  font-variant-numeric: tabular-nums;
+  padding-inline: 8px;
+}
+.talk-page .transcript h3 {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin-top: 36px;
+}
+.talk-page .transcript h3 + p {
+  margin-top: 12px;
+}
+.talk-page .transcript code {
+  overflow-wrap: anywhere;
+}
 .project-return {
   display: flex;
   flex-wrap: wrap;
@@ -999,6 +1061,100 @@ figcaption span {
 .feed-title {
   font-size: 26px;
   margin-bottom: 24px;
+}
+.writing-guides {
+  border-top: 1px solid var(--line);
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 0;
+}
+.writing-guides li {
+  border-bottom: 1px solid var(--line);
+  padding-block: 16px;
+}
+.writing-guides h3 {
+  font-size: 20px;
+}
+.writing-guides p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.post-prose {
+  margin-top: 32px;
+  overflow-wrap: anywhere;
+}
+.post-prose > :is(p, ul, ol, table, pre, blockquote) {
+  margin-block: 16px;
+}
+.post-prose > p {
+  max-width: var(--reading-width);
+}
+.post-prose > :is(ul, ol) {
+  max-width: var(--reading-width);
+}
+.post-prose blockquote {
+  border-inline-start: 3px solid var(--link);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: var(--reading-width);
+  padding: 4px 0 4px 16px;
+}
+.post-prose blockquote p + p {
+  margin-top: 12px;
+}
+.post-prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-block: 36px;
+}
+.post-prose :is(h2, h3) {
+  scroll-margin-top: 24px;
+}
+.post-prose h2 {
+  font-size: 28px;
+  margin-top: 36px;
+}
+.post-prose h3 {
+  font-size: 21px;
+  margin-top: 24px;
+}
+.post-prose :is(ul, ol) {
+  padding-inline-start: 1.4em;
+}
+.post-prose li + li {
+  margin-top: 8px;
+}
+.post-prose table {
+  border-collapse: collapse;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  width: 100%;
+}
+.post-prose :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  min-width: 112px;
+  padding: 10px 12px;
+  text-align: start;
+  vertical-align: top;
+}
+.post-prose th {
+  background: var(--soft);
+  font-weight: 600;
+}
+.post-prose pre {
+  border-radius: 6px;
+  overflow-x: auto;
+  padding: 16px;
+}
+.post-prose :not(pre) > code {
+  background: var(--soft);
+  border-radius: 3px;
+  padding-inline: 4px;
+}
+.post-page .continue-reading {
+  margin-top: 40px;
 }
 .continue-reading p {
   margin-top: 18px;
@@ -1561,12 +1717,6 @@ figcaption span {
 }
 .consulting-page .resource-list {
   margin-block: 8px 24px;
-}
-.consulting-page .talk-summary h3 {
-  font-size: 16px;
-}
-.consulting-page .talk-summary[open] {
-  padding-bottom: 24px;
 }
 .consulting-page #work .section-heading {
   margin-bottom: 12px;

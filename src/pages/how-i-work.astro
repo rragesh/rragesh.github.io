@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContinueReading from "../components/ContinueReading.astro";
 import { pageMeta } from "../data/pages";
+import { articlePath, WRITING } from "../data/site";
 
 const meta = pageMeta("approach");
 ---
@@ -108,13 +109,13 @@ const meta = pageMeta("approach");
         <dd>What success means, which decisions I can own, where we need alignment,
           and how we will balance learning speed with delivery quality.</dd></div>
     </dl>
-    <p class="section-note">If this sounds like your kind of team, <a href="/work.html">my work</a> and <a href="/about.html#origins">the story behind it</a> give a little more context.</p>
+    <p class="section-note">If this sounds like your kind of team, <a href="/work.html">my work</a>, <a href="/about.html#origins">the story behind it</a>, and my <a href={articlePath("robotics-devops-engineer")}>Robotics DevOps Engineer FAQ</a> give more context.</p>
   </section>
 
   <ContinueReading
     heading="What I’m learning along the way."
     description="I write about robotics, software delivery, and the lessons that come from trying to make things work. You’ll find some of those notes here."
-    href="/writing.html"
+    href={WRITING}
     label="Read my engineering notes"
   />
 </BaseLayout>

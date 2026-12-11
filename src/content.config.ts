@@ -1,5 +1,5 @@
 import { defineCollection } from "astro:content";
-import { file } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const text = z.string().trim().min(1);
@@ -28,4 +28,17 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { projects };
+const writing = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/writing" }),
+  schema: z.strictObject({
+    title: text,
+    seoTitle: text,
+    description: text,
+    author: z.literal("Ragesh Ramachandran"),
+    order: z.number().int().positive(),
+    mediumSources: z.array(z.url()).default([]),
+    faq: z.array(z.strictObject({ question: text, answer: text })).default([]),
+  }),
+});
+
+export const collections = { projects, writing };

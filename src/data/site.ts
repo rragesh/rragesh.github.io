@@ -3,7 +3,9 @@ export const LINKEDIN = "https://www.linkedin.com/in/ragesh-ramachandran/";
 export const MEDIUM = "https://rragesh.medium.com/";
 export const GITHUB = "https://github.com/EnigmaRagesh";
 export const ROBOTAIR_URL = "https://robotair.io/";
-export const STAY_IN_TOUCH = "/writing.html#stay-in-touch";
+export const WRITING = "/writing/";
+export const STAY_IN_TOUCH = `${WRITING}#stay-in-touch`;
+export const ROSCON_INDIA_2023 = "/talks/roscon-india-2023/";
 export const PERSON_ID = `${BASE}#ragesh`;
 export const ROBOTAIR_ID = `${BASE}#robotair`;
 export const GOOGLE_SITE_VERIFICATION = "K6vXoyADUXSxY4u8uVKJPiKUSXMnxKISFHwJyM7cCKU";
@@ -15,8 +17,12 @@ export const NAVIGATION: ReadonlyArray<{ key: NavKey; href: string; label: strin
   { key: "story", href: "/about.html", label: "My story" },
   { key: "work", href: "/work.html", label: "Work" },
   { key: "approach", href: "/how-i-work.html", label: "How I work" },
-  { key: "writing", href: "/writing.html", label: "Writing" },
+  { key: "writing", href: WRITING, label: "Writing" },
 ];
+
+export function articlePath(id: string): string {
+  return `${WRITING}${id}/`;
+}
 
 /** Canonical Person entity embedded in <head> across the site for Knowledge Graph discovery. */
 export const PERSON_SCHEMA = {

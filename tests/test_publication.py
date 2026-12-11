@@ -45,12 +45,24 @@ class PublicationTests(unittest.TestCase):
                 self.assertEqual(publication.validate_html(page(canonical), canonical), [])
 
     def test_collection_pages_require_their_own_published_type(self):
-        for route in ('work.html', 'writing.html'):
+        for route in ('work.html', 'writing/'):
             canonical = BASE + route
             with self.subTest(route=route):
                 self.assertEqual(publication.validate_html(page(canonical, 'CollectionPage'), canonical), [])
                 errors = publication.validate_html(page(canonical), canonical)
                 self.assertTrue(any('CollectionPage structured data not published' in error for error in errors))
+
+    def test_writing_article_requires_blog_posting(self):
+        canonical = BASE + 'writing/ros-production-deployment/'
+        self.assertEqual(publication.validate_html(page(canonical, 'BlogPosting'), canonical), [])
+        errors = publication.validate_html(page(canonical, 'CollectionPage'), canonical)
+        self.assertTrue(any('BlogPosting structured data not published' in error for error in errors))
+
+    def test_talk_page_requires_video_object(self):
+        canonical = BASE + 'talks/roscon-india-2023/'
+        self.assertEqual(publication.validate_html(page(canonical, 'VideoObject'), canonical), [])
+        errors = publication.validate_html(page(canonical, 'CollectionPage'), canonical)
+        self.assertTrue(any('VideoObject structured data not published' in error for error in errors))
 
     def test_rejects_old_about_redirect(self):
         document = '<meta http-equiv="refresh" content="0;url=index.html#about">' + page()

@@ -148,17 +148,17 @@
   },
   {
     "key": "writing",
-    "file": "writing.html",
-    "title": "Writing & Learning | Ragesh Ramachandran",
-    "description": "Read Ragesh Ramachandran’s Medium articles, engineering notes, and ROSCon India talk on ROS 2, Linux, containers, CI/CD, and operating robot fleets.",
+    "file": "writing/index.html",
+    "title": "Robotics DevOps Writing & Guides | Ragesh Ramachandran",
+    "description": "Read Ragesh Ramachandran’s practical guides on ROS 2 production deployment, scaling robot fleets, Jetson Orin containers, Linux stacks, and Robotics DevOps.",
     "bodyClass": "content-page writing-page",
     "image": "img/optimized/ragesh-roscon-2023-social.jpg",
     "imageAlt": "Ragesh Ramachandran speaking at ROSCon India 2023",
     "graph": [
       {
         "@type": "CollectionPage",
-        "@id": "https://rragesh.github.io/writing.html#page",
-        "url": "https://rragesh.github.io/writing.html",
+        "@id": "https://rragesh.github.io/writing/#page",
+        "url": "https://rragesh.github.io/writing/",
         "name": "Writing and learning — Ragesh Ramachandran",
         "about": {
           "@id": "https://rragesh.github.io/#ragesh"
