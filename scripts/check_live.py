@@ -12,6 +12,9 @@ from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
 
 CANONICAL = 'https://rragesh.github.io/'
+LINKEDIN = 'https://www.linkedin.com/in/ragesh-ramachandran/'
+MEDIUM = 'https://rragesh.medium.com/'
+SITEMAP_NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 
 
 class Metadata(HTMLParser):
@@ -61,8 +64,15 @@ def validate_html(document, canonical, header_robots=''):
         expected_type = 'CreativeWork'
     if not any(node.get('@type') == expected_type for node in nodes):
         errors.append(f'{expected_type} structured data not published; the old site may still be live')
-    if not any(node.get('@type') == 'Person' and node.get('@id') == CANONICAL + '#ragesh' for node in nodes):
+    person = next((node for node in nodes if node.get('@type') == 'Person' and node.get('@id') == CANONICAL + '#ragesh'), None)
+    if not person:
         errors.append('Ragesh author identity is missing')
+    elif (
+        not person.get('jobTitle')
+        or LINKEDIN not in person.get('sameAs', [])
+        or MEDIUM not in person.get('sameAs', [])
+    ):
+        errors.append('Person structured data missing jobTitle or LinkedIn/Medium sameAs links')
     return errors
 
 
@@ -72,6 +82,23 @@ def fetch(url):
         if response.status != 200:
             raise ValueError(f'HTTP {response.status}: {url}')
         return response.read().decode('utf-8'), response.headers
+
+
+def resolve_sitemap_urls(sitemap_xml, base, fetch_fn=fetch):
+    root = ET.fromstring(sitemap_xml)
+    if root.tag == f'{SITEMAP_NS}sitemapindex':
+        child_locs = [node.text for node in root.findall(f'.//{SITEMAP_NS}sitemap/{SITEMAP_NS}loc') if node.text]
+        if not child_locs:
+            raise ValueError('Sitemap index contains no child sitemaps')
+        urls = []
+        for child_url in child_locs:
+            if not child_url.startswith(CANONICAL):
+                raise ValueError(f'Unexpected child sitemap domain: {child_url}')
+            child_xml, _ = fetch_fn(urljoin(base, urlsplit(child_url).path.lstrip('/')))
+            child_root = ET.fromstring(child_xml)
+            urls.extend(node.text for node in child_root.findall(f'.//{SITEMAP_NS}url/{SITEMAP_NS}loc') if node.text)
+        return urls
+    return [node.text for node in root.findall(f'.//{SITEMAP_NS}loc') if node.text]
 
 
 def main():
@@ -88,10 +115,13 @@ def main():
         robots_text, _ = fetch(urljoin(base, 'robots.txt'))
         robots = RobotFileParser()
         robots.parse(robots_text.splitlines())
-        if robots.site_maps() != [CANONICAL + 'sitemap.xml']:
+        allowed_sitemaps = {CANONICAL + 'sitemap-index.xml', CANONICAL + 'sitemap.xml'}
+        advertised = robots.site_maps() or []
+        if len(advertised) != 1 or advertised[0] not in allowed_sitemaps:
             raise ValueError('robots.txt does not advertise the canonical sitemap')
-        sitemap_text, _ = fetch(urljoin(base, 'sitemap.xml'))
-        urls = [node.text for node in ET.fromstring(sitemap_text).findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        sitemap_path = urlsplit(advertised[0]).path.lstrip('/')
+        sitemap_text, _ = fetch(urljoin(base, sitemap_path))
+        urls = resolve_sitemap_urls(sitemap_text, base)
         if CANONICAL not in urls or len(urls) != len(set(urls)):
             raise ValueError('Sitemap must include the homepage and contain no duplicates')
         for canonical in urls:

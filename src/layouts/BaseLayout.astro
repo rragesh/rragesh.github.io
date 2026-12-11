@@ -2,7 +2,14 @@
 import "../styles/site.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { absolute, GOOGLE_SITE_VERIFICATION, type NavKey } from "../data/site";
+import {
+  absolute,
+  BASE,
+  GOOGLE_SITE_VERIFICATION,
+  PERSON_SCHEMA,
+  ROBOTAIR_SCHEMA,
+  type NavKey,
+} from "../data/site";
 
 interface Props {
   title: string;
@@ -17,14 +24,25 @@ interface Props {
   current?: "page" | "true";
   bodyClass?: string;
   mainClass?: string;
-  /** JSON-LD @graph nodes for this page. */
+  /** Page-specific JSON-LD @graph nodes; Person and Robotair schemas are merged automatically. */
   graph: unknown[];
 }
 
 const { title, description, path, image, imageAlt, active, current, bodyClass, mainClass = "container", graph } = Astro.props;
-const canonical = absolute(path);
-const imageUrl = /^https?:/.test(image) ? image : absolute(image);
-const structured = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+const siteOrigin = Astro.site ?? BASE;
+const canonical = absolute(path, siteOrigin);
+const imageUrl = /^https?:/.test(image) ? image : absolute(image, siteOrigin);
+
+const existingIds = new Set(
+  graph
+    .filter((node): node is { "@id": string } => Boolean(node && typeof node === "object" && "@id" in node))
+    .map((node) => node["@id"]),
+);
+const mergedGraph = [
+  ...graph,
+  ...[PERSON_SCHEMA, ROBOTAIR_SCHEMA].filter((node) => !existingIds.has(node["@id"])),
+];
+const structured = JSON.stringify({ "@context": "https://schema.org", "@graph": mergedGraph }).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>

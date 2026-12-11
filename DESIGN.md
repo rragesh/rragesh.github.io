@@ -2,7 +2,7 @@
 
 ## Direction
 
-The owner’s latest direction is a hero-only homepage and a guided reading path: Home → My story → Work → How I work → Writing → subscribe on Medium or connect on LinkedIn. Preserve the personal editorial identity: Source Serif 4 headings, Source Sans 3 reading text, soft sky colors, quiet rules, and the day/evening switch. The shared navigation follows the reading order and highlights the current page; project pages identify My story as their parent, with chapter-specific breadcrumbs and return links. Reading stays in the same tab, with new tabs reserved for LinkedIn and YouTube.
+The owner’s latest direction is a hero-only homepage (`Hi, I’m Ragesh Ramachandran — Robotics Engineer & Founder.`) and a guided reading path: Home → My story → Work → How I work → Writing → subscribe on Medium or connect on LinkedIn. Preserve the personal editorial identity: Source Serif 4 headings, Source Sans 3 reading text, soft sky colors, quiet rules, and the day/evening switch. The shared navigation follows the reading order and highlights the current page; project pages identify My story as their parent, with chapter-specific breadcrumbs and return links. Reading stays in the same tab, with new tabs reserved for LinkedIn and YouTube.
 
 ## Typography
 
@@ -10,7 +10,7 @@ The owner’s latest direction is a hero-only homepage and a guided reading path
 - Self-hosted Source Sans 3 variable Latin for body, controls, navigation, and working subheadings; Arial/sans-serif fallbacks. A genuine italic face serves citations and emphasized prose.
 - Both families support weights 200–900 and use `font-display: swap`. Only the two normal files are preloaded; italic files load when used. Font synthesis is disabled. Local WOFF2 assets and their OFL licenses are recorded in `docs/assets.md`.
 - Ordinary body: 17px / 1.75; story copy: 17px / 1.8 desktop and 16px mobile. Supporting reading text, blog excerpts, project descriptions, and assessment deliverables use at least 16px. Labels/metadata use 13px, with 14px navigation and a 16px search input. Reading width belongs to the enclosing block, so paragraphs, headings, and media share edges rather than using independent character-width caps.
-- Homepage headline: up to 60px desktop, 38–52px mobile, 1.12 line height and -0.025em tracking. H2 tracking is -0.015em with 1.25 line height. Preserve serif/sans hierarchy and allow natural wrapping rather than shrinking long titles.
+- Homepage headline: `clamp(36px, 4.1vw, 50px)` desktop, `32–42px` mobile, 1.12 line height and -0.025em tracking, paired with an italic display-serif role line (`— Robotics Engineer & Founder.`) inside `<h1>`. H2 tracking is -0.015em with 1.25 line height. Preserve serif/sans hierarchy and allow natural wrapping rather than shrinking long titles.
 - Project and article headings use restrained sans-serif, with wrapping rather than truncation.
 
 ## Colors

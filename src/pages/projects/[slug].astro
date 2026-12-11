@@ -2,7 +2,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { getImage, Picture } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { absolute, LINKEDIN, PERSON_ID, BASE } from "../../data/site";
+import { absolute, LINKEDIN, PERSON_ID } from "../../data/site";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -28,7 +28,6 @@ const socialUrl = absolute(social.src);
 const graph = [
   { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: data.title, description: data.summary, inLanguage: "en", mainEntity: { "@id": `${canonical}#project` } },
   { "@type": "CreativeWork", "@id": `${canonical}#project`, name: data.title, description: data.summary, url: canonical, image: socialUrl, author: { "@id": PERSON_ID } },
-  { "@type": "Person", "@id": PERSON_ID, name: "Ragesh Ramachandran", url: BASE },
 ];
 ---
 <BaseLayout
