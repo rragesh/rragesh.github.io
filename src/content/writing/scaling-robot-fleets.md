@@ -2,6 +2,8 @@
 title: 'Scaling Robot Fleets: What Breaks at 1, 10, 100, and 1,000'
 seoTitle: 'Scaling Robot Fleets: What Breaks at 1, 10, 100, and 1,000'
 description: 'What breaks as a robot fleet grows through 1, 10, 100, and 1,000 units: failure modes, readiness signals, and what to invest in next at every stage.'
+summary: Failure modes, readiness signals, and what to invest in next at each fleet stage.
+group: shipping-and-fleets
 author: Ragesh Ramachandran
 order: 2
 mediumSources:

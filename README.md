@@ -45,11 +45,11 @@ Requires Node.js 22 or later (CI uses 24).
 
 ## Writing and Medium articles
 
-Add complete guides as Markdown in `src/content/writing/`. The filename becomes the slug (`/writing/<slug>/`), and the frontmatter carries the title, search title, 140–160 character description, author, editorial order, any repurposed Medium story URLs (`mediumSources`), and optional `faq` items. The article template renders the H1, canonical URL, `BlogPosting` JSON-LD, and `FAQPage` JSON-LD when `faq` entries are present.
+Add complete guides as Markdown in `src/content/writing/`. The filename becomes the slug (`/writing/<slug>/`), and the frontmatter carries the title, search title, 140–160 character description, concise index `summary`, thematic `group` (`shipping-and-fleets`, `containers-and-linux`, or `role-and-career`), author, editorial order, any repurposed Medium story URLs (`mediumSources`), and optional `faq` items. The article template renders the H1, canonical URL, `BlogPosting` JSON-LD, and `FAQPage` JSON-LD when `faq` entries are present.
 
-Below the local guides, the Writing page displays recent stories from [the Medium RSS feed](https://rragesh.medium.com/feed) that do not already have a site edition. Each preview has a locally cached image, excerpt, publication date, and link to the original article with referral parameters. Search and topic filters enhance the visible Medium feed. Additional LinkedIn writing and the ROSCon India 2023 watch page link appear below it. Refresh updates only the cached post data.
+On `/writing/`, the six local guides are grouped by theme at the top, followed by conference talks and workshops (`/talks/roscon-india-2023/` and `/talks/ros-industrial-2022-manipulation-workshop/`) and a compact **More writing elsewhere** section listing recent stories from [the Medium RSS feed](https://rragesh.medium.com/feed) without a site edition alongside earlier LinkedIn notes. Refresh updates only the cached Medium post data.
 
-Previews are rendered into static HTML at build time from `src/data/medium-posts.json` (`src/components/writing/ArticleCard.astro`), so they work without JavaScript and are available to search engines. JavaScript adds topic filtering and search. There is no client-side RSS proxy or API key.
+Medium entries are rendered into static HTML at build time from `src/data/medium-posts.json` (`src/components/writing/ArticleCard.astro`), so they work without JavaScript and are available to search engines. There is no client-side RSS proxy or API key.
 
 Refresh manually:
 

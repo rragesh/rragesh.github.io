@@ -2,6 +2,8 @@
 title: The Production Linux Stack for Robotics and Physical AI
 seoTitle: The Production Linux Stack for Robotics and Physical AI
 description: A neutral 2026 map of the production Linux stack for robotics and physical AI, from board support and OS choices to OTA recovery, fleets, and EU rules.
+summary: A neutral map from board support and OS choices to OTA recovery, fleet tooling, and EU rules.
+group: containers-and-linux
 author: Ragesh Ramachandran
 order: 5
 mediumSources:

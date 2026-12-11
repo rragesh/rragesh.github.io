@@ -2,6 +2,8 @@
 title: 'Robotics DevOps Engineer: Skills, Responsibilities, and Career FAQ'
 seoTitle: 'Robotics DevOps Engineer: Skills & Responsibilities FAQ'
 description: What does a Robotics DevOps Engineer do? A field FAQ on skills, ROS 2, Linux, OTA updates, career paths, and hiring, from running 1,500+ production robots.
+summary: Twelve practical answers on skills, ROS 2, Linux, OTA updates, career paths, and hiring.
+group: role-and-career
 author: Ragesh Ramachandran
 order: 6
 faq:

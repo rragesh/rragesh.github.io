@@ -2,6 +2,8 @@
 title: 'Deploying ROS in Production: From CI to Rollback'
 seoTitle: 'Deploying ROS 2 in Production: From CI to Rollback'
 description: 'Deploy ROS 2 in production with a worked Git-to-robot release on ROS 2 Jazzy: CI build and tests, digest-pinned Docker images, health checks, and rollback.'
+summary: A worked ROS 2 Jazzy release from Git to robot, with health checks and a rollback drill.
+group: shipping-and-fleets
 author: Ragesh Ramachandran
 order: 1
 mediumSources:

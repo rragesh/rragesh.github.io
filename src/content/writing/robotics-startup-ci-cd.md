@@ -2,8 +2,10 @@
 title: Why Your Robotics Startup Needs CI/CD From Day One
 seoTitle: Why Your Robotics Startup Needs CI/CD From Day One
 description: 'Why robotics startups need CI/CD from day one: what breaks with manual SSH updates, a practical five-day ROS 2 setup, and what not to overbuild early.'
+summary: What breaks with manual SSH updates, a five-day ROS 2 setup, and what not to overbuild.
+group: shipping-and-fleets
 author: Ragesh Ramachandran
-order: 4
+order: 3
 mediumSources:
 - https://medium.com/robotair/why-your-robotics-startup-needs-ci-cd-from-day-one-1db08d4ac689
 - https://rragesh.medium.com/ci-cd-in-robotics-7761c7b4406b

@@ -2,8 +2,10 @@
 title: 'Docker on NVIDIA Jetson Orin: What Is NVIDIA L4T Base?'
 seoTitle: 'Docker on Jetson Orin: Choosing an NVIDIA L4T Base Image'
 description: Choose the right Docker base image for NVIDIA Jetson Orin across JetPack 5, 6, and 7, with an L4T decision table, verified NGC tags, and a GPU smoke test.
+summary: Base-image choices across JetPack 5, 6, and 7, verified NGC tags, and a GPU smoke test.
+group: containers-and-linux
 author: Ragesh Ramachandran
-order: 3
+order: 4
 mediumSources:
 - https://rragesh.medium.com/docker-on-nvidia-jetson-orin-the-right-docker-base-image-for-reliable-robots-2220fe5d6bc2
 - https://rragesh.medium.com/what-is-nvidia-l4t-base-and-why-matters-for-robotics-on-jetson-28017b1a181a
