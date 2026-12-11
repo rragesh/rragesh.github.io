@@ -310,14 +310,12 @@ def check(dist):
     home_h1 = ' '.join(''.join(home.h1_parts).split())
     if 'Ragesh Ramachandran' not in home_h1 or 'Robotics Engineer & Founder' not in home_h1:
         errors.append('Homepage h1 must include full name and primary role (Ragesh Ramachandran — Robotics Engineer & Founder)')
-    if home.section_count != 3 or 'specialties' not in home.ids or 'recent-writing' not in home.ids:
-        errors.append('Homepage must include the hero, core specialties section, and recent writing section')
-    if home.article_count != min(3, len(medium_posts)):
-        errors.append('Homepage must feature the 3 most recent Medium articles')
+    if home.section_count != 1 or home.article_count:
+        errors.append('Homepage must contain only the introductory hero, with content on dedicated pages')
     home_visible = ' '.join(' '.join(home.visible).split()).lower()
-    for keyword in ('ros 2', 'robotics middleware', 'autonomous fleets', 'defense robotics', 'robotair'):
+    for keyword in ('ros 2', 'middleware', 'autonomous fleets', 'defense robotics', 'robotair'):
         if keyword not in home_visible:
-            errors.append(f'Homepage copy missing expected specialty keyword: {keyword}')
+            errors.append(f'Homepage hero copy missing expected specialty keyword: {keyword}')
     if home.primary_links != ['/about.html']:
         errors.append('Homepage must start the reading path with My story')
     for current, following in [('about.html', '/work.html'), ('work.html', '/how-i-work.html'), ('how-i-work.html', '/writing.html')]:
@@ -430,7 +428,7 @@ def main():
     errors, count = check(dist)
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'Checked {count} built pages in {dist}: navigation, links, bundled assets, home SEO sections, visible writing/projects, metadata, schema, sitemap, robots, published files, and profile cleanup passed.')
+    print(f'Checked {count} built pages in {dist}: navigation, links, bundled assets, hero-only home, visible writing/projects, metadata, schema, sitemap, robots, published files, and profile cleanup passed.')
 
 
 if __name__ == '__main__':

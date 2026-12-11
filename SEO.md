@@ -6,7 +6,7 @@ Help visitors discover **Ragesh Ramachandran**, understand his work and thinking
 
 ## Implemented
 
-- A personal homepage with a full-identity H1 (`Hi, I’m Ragesh Ramachandran — Robotics Engineer & Founder.`), concise core specialties (ROS / ROS 2, robotics middleware, Robotics DevOps & Robotair, autonomous fleets, and defense robotics software-factory systems), the three most recent Medium articles, and links to dedicated content pages. Each destination has unique search/social metadata and a 140–160 character meta description. The homepage social image is the owner-supplied ROSCon India 2023 speaking photograph.
+- A hero-only homepage with a full-identity H1 (`Hi, I’m Ragesh Ramachandran — Robotics Engineer & Founder.`), clear domain terms in the introduction (ROS / ROS 2 middleware, autonomous fleets, defense robotics, Robotair), and links to dedicated content pages. Each destination has unique search/social metadata and a 140–160 character meta description. The homepage social image is the owner-supplied ROSCon India 2023 speaking photograph.
 - Specific service coverage: ROS/ROS 2 CI/CD, packaging, releases, OTA updates, fleet observability, incident response, and on-premise/hybrid/cloud infrastructure.
 - Owner-supplied professional experience at NODE Robotics, Robotair, Fraunhofer IPA, and ROS-Industrial, with public links to organizations and relevant published articles.
 - Work holds service descriptions and visible buying FAQs. Story/Home use ProfilePage data; Work/Writing use CollectionPage data. Person, Service, Organization, Article, and FAQ entities are attached to the pages that contain their corresponding content.

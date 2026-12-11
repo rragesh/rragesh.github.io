@@ -1155,43 +1155,6 @@ figcaption span {
 .consulting-page .section-heading {
   margin-bottom: 32px;
 }
-.entry-page .section-heading p {
-  font-size: 17px;
-  line-height: 1.7;
-}
-.home-specialties-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 48px;
-  margin: 0;
-}
-.home-specialties-list > div {
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-}
-.home-specialties-list dt {
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--ink);
-}
-.home-specialties-list dd {
-  margin: 10px 0 0;
-  font-size: 16px;
-  line-height: 1.75;
-  color: var(--muted);
-}
-.home-writing .article-card > :is(h3, p) {
-  max-width: var(--reading-width);
-}
-.home-writing-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 24px;
-  margin-top: 20px;
-}
 .split-section {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -1945,13 +1908,6 @@ figcaption span {
   .consulting-page .consulting-hero h1 .hero-role {
     font-size: 19px;
     margin-top: 8px;
-  }
-  .entry-page .section-heading p {
-    font-size: 16px;
-  }
-  .home-specialties-list {
-    grid-template-columns: 1fr;
-    gap: 20px;
   }
   .hero-copy {
     font-size: 16px;
