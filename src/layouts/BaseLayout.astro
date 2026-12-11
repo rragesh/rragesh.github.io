@@ -19,6 +19,7 @@ interface Props {
   /** Social preview image: a site path ("/img/...", "/_astro/...") or absolute URL. */
   image: string;
   imageAlt: string;
+  ogType?: "website" | "article";
   active: NavKey;
   /** aria-current value for the active nav item ("true" for child pages such as projects). */
   current?: "page" | "true";
@@ -28,7 +29,7 @@ interface Props {
   graph: unknown[];
 }
 
-const { title, description, path, image, imageAlt, active, current, bodyClass, mainClass = "container", graph } = Astro.props;
+const { title, description, path, image, imageAlt, ogType = "website", active, current, bodyClass, mainClass = "container", graph } = Astro.props;
 const siteOrigin = Astro.site ?? BASE;
 const canonical = absolute(path, siteOrigin);
 const imageUrl = /^https?:/.test(image) ? image : absolute(image, siteOrigin);
@@ -61,7 +62,7 @@ const structured = JSON.stringify({ "@context": "https://schema.org", "@graph": 
     <link rel="preload" href="/fonts/source-serif-4-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/source-sans-3-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title="Ragesh on Medium" href="https://rragesh.medium.com/feed" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Ragesh Ramachandran" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

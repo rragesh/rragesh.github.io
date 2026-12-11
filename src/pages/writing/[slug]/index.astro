@@ -1,0 +1,99 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { pageMeta } from "../../../data/pages";
+import { absolute, articlePath, PERSON_ID, WRITING } from "../../../data/site";
+
+export async function getStaticPaths() {
+  const articles = (await getCollection("writing")).sort((first, second) => first.data.order - second.data.order);
+  return articles.map((article, index) => ({
+    params: { slug: article.id },
+    props: {
+      article,
+      nextArticle: articles[(index + 1) % articles.length],
+    },
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<"writing">;
+  nextArticle: CollectionEntry<"writing">;
+}
+
+const { article, nextArticle } = Astro.props;
+const { data } = article;
+const { Content } = await render(article);
+const path = articlePath(article.id);
+const canonical = absolute(path);
+const { image, imageAlt } = pageMeta("writing");
+const articleId = `${canonical}#article`;
+const faqId = `${canonical}#faq`;
+
+const graph: unknown[] = [
+  {
+    "@type": "WebPage",
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: data.title,
+    description: data.description,
+    inLanguage: "en",
+    mainEntity: { "@id": articleId },
+    ...(data.faq.length ? { hasPart: { "@id": faqId } } : {}),
+  },
+  {
+    "@type": "BlogPosting",
+    "@id": articleId,
+    url: canonical,
+    headline: data.title,
+    description: data.description,
+    image: absolute(image),
+    inLanguage: "en",
+    author: { "@id": PERSON_ID },
+    isBasedOn: data.mediumSources.length ? data.mediumSources : undefined,
+    mainEntityOfPage: { "@id": `${canonical}#webpage` },
+  },
+];
+
+if (data.faq.length) {
+  graph.push({
+    "@type": "FAQPage",
+    "@id": faqId,
+    url: canonical,
+    mainEntity: data.faq.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={`${data.seoTitle} | ${data.author}`}
+  description={data.description}
+  path={path}
+  image={image}
+  imageAlt={imageAlt}
+  ogType="article"
+  active="writing"
+  current="true"
+  mainClass="post-page project-page container"
+  graph={graph}
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={WRITING}>Writing</a><span aria-hidden="true">/</span><span>Guide</span></nav>
+  <article aria-labelledby="article-title">
+    <h1 id="article-title">{data.title}</h1>
+    <p class="project-context">By {data.author}</p>
+    <div class="post-prose"><Content /></div>
+  </article>
+  <section class="section continue-reading">
+    <h2>Keep reading</h2>
+    <p>Next guide: <a href={articlePath(nextArticle.id)}>{nextArticle.data.title}</a></p>
+    <div class="continue-actions">
+      <a class="button primary-button" href={WRITING}>Explore all writing <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+  </section>
+</BaseLayout>

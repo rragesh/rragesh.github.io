@@ -7,17 +7,20 @@ The personal site of [Ragesh Ramachandran](https://rragesh.github.io/), organize
 - `index.html` — Home: who Ragesh is and where to explore next.
 - `about.html` — My story: the personal robotics journey, with all nine earlier projects linked within their relevant chapters.
 - `work.html` — Work: customer outcomes, deployment challenges, concrete engagement options, professional experience, and a direct LinkedIn invitation.
-- `writing.html` — Writing: visible Medium previews, learning notes, and talks.
+- `/writing/` — Writing: full guides on this site, Medium previews for stories without a site edition, and links to conference talks and workshops. `/writing.html` forwards existing bookmarks.
+- `/writing/<slug>/` — individual guides rendered from Markdown in `src/content/writing/`.
+- `/talks/roscon-india-2023/` and `/talks/ros-industrial-2022-manipulation-workshop/` — conference talk and workshop watch pages with overviews, timestamped chapters, and edited transcripts.
 - `how-i-work.html` — How I work: working principles, communication preferences, team fit, and a direct LinkedIn invitation. Supporting source references live in development notes.
 - `projects/*.html` — individual projects, with My story active in navigation and breadcrumbs/return links to their story chapter.
 
-Every page offers Home, My story, Work, How I work, Writing, and **Stay in touch**, which leads to `writing.html#stay-in-touch`. End-of-page primary actions follow that reading order. Writing ends with Medium subscription and LinkedIn connection options; the footer also exposes both destinations. Medium subscriptions are completed on the profile via Follow and email notifications. Work leads with dependable robot deployments, makes operational problems recognizable, and compares assessment, implementation, and fractional leadership through concrete outcomes. Professional experience and the engineering-story invitation support the offer; the FAQ covers scope, collaboration, and handover. A specific LinkedIn contact prompt precedes the continuation to How I work. The positioning rationale is in `docs/value-proposition.md`. The current employer and position remain private. Navigation works without JavaScript.
+Every page offers Home, My story, Work, How I work, Writing, and **Stay in touch**, which leads to `/writing/#stay-in-touch`. End-of-page primary actions follow that reading order. Writing ends with Medium subscription and LinkedIn connection options; the footer also exposes both destinations. Medium subscriptions are completed on the profile via Follow and email notifications. Work leads with dependable robot deployments, makes operational problems recognizable, and compares assessment, implementation, and fractional leadership through concrete outcomes. Professional experience and the engineering-story invitation support the offer; the FAQ covers scope, collaboration, and handover. A specific LinkedIn contact prompt precedes the continuation to How I work. The positioning rationale is in `docs/value-proposition.md`. The current employer and position remain private. Navigation works without JavaScript.
 
 The site is built with [Astro](https://astro.build/) as fully static HTML. Pages ship no framework JavaScript; only the small progressive-enhancement script runs in the browser.
 
 | What | Where |
 | --- | --- |
-| Main page content | `src/pages/{index,about,work,writing,how-i-work}.astro` |
+| Main page content | `src/pages/{index,about,work,how-i-work}.astro`, `src/pages/writing/index.astro` |
+| Writing guides & talk transcript | `src/content/writing/*.md`, `src/content/roscon-india-2023.md`, `src/pages/writing/[slug]/index.astro`, `src/pages/talks/roscon-india-2023/index.astro` |
 | Titles, descriptions, social images, JSON-LD | `src/data/pages.json` (read through `src/data/pages.ts`) |
 | Project content | `src/data/projects.json`, validated by `src/content.config.ts` |
 | Project page template | `src/pages/projects/[slug].astro` |
@@ -27,7 +30,7 @@ The site is built with [Astro](https://astro.build/) as fully static HTML. Pages
 | Files served as-is | `public/` (fonts, favicon, PDFs, social images, robots.txt, Search Console verification) |
 | Development notes (provenance, sources; not published) | `docs/` |
 
-`build.format: "file"` keeps every historical URL (`about.html`, `projects/Saksha.html`, …). Write internal links as root-absolute paths such as `/work.html` and `/about.html#origins`. In `.astro` markup, keep inline elements on the same line as neighbouring text: Astro's HTML compression removes whitespace that contains a line break next to a tag, which would run words together.
+`build.format: "preserve"` keeps historical URLs (`about.html`, `projects/Saksha.html`, …) and emits clean directory URLs for explicit `index.astro` routes (`/writing/`, `/writing/<slug>/`, `/talks/roscon-india-2023/`). Write internal links as root-absolute paths such as `/work.html` and `/about.html#origins`. In `.astro` markup, keep inline elements on the same line as neighbouring text: Astro's HTML compression removes whitespace that contains a line break next to a tag, which would run words together.
 
 ## Develop locally
 
@@ -40,11 +43,13 @@ npm run preview   # serve dist/
 
 Requires Node.js 22 or later (CI uses 24).
 
-## Medium articles
+## Writing and Medium articles
 
-The dedicated Writing page displays seven recent stories from [the Medium RSS feed](https://rragesh.medium.com/feed) directly, without opening a disclosure. Each preview has a locally cached image, excerpt, publication date, and link to the original article. Search and topic filters enhance the visible feed. Additional LinkedIn writing and the ROSCon talk are available in disclosures below it. Refresh updates only the cached post data; it does not add articles back to Home. Article links include UTM parameters. Full stories stay on Medium.
+Add complete guides as Markdown in `src/content/writing/`. The filename becomes the slug (`/writing/<slug>/`), and the frontmatter carries the title, search title, 140–160 character description, concise index `summary`, thematic `group` (`shipping-and-fleets`, `containers-and-linux`, or `role-and-career`), author, editorial order, any repurposed Medium story URLs (`mediumSources`), and optional `faq` items. The article template renders the H1, canonical URL, `BlogPosting` JSON-LD, and `FAQPage` JSON-LD when `faq` entries are present.
 
-Previews are rendered into static HTML at build time from `src/data/medium-posts.json` (`src/components/writing/ArticleCard.astro`), so they work without JavaScript and are available to search engines. JavaScript adds topic filtering and search. There is no client-side RSS proxy or API key.
+On `/writing/`, the six local guides are grouped by theme at the top, followed by conference talks and workshops (`/talks/roscon-india-2023/` and `/talks/ros-industrial-2022-manipulation-workshop/`) and a compact **More writing** section listing recent stories from [the Medium RSS feed](https://rragesh.medium.com/feed) without a site edition alongside earlier LinkedIn notes. Refresh updates only the cached Medium post data.
+
+Medium entries are rendered into static HTML at build time from `src/data/medium-posts.json` (`src/components/writing/ArticleCard.astro`), so they work without JavaScript and are available to search engines. There is no client-side RSS proxy or API key.
 
 Refresh manually:
 

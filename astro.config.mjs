@@ -21,20 +21,26 @@ function legacySitemapAlias() {
   };
 }
 
+const DIRECTORY_PREFIXES = ["/writing", "/talks/"];
+
 export default defineConfig({
   site: SITE,
-  // Emit about.html, projects/astra.html, … so every published URL stays unchanged.
-  build: { format: "file" },
-  trailingSlash: "never",
+  // Keep historical .html pages (about.html, projects/*.html) and emit clean slash URLs for directory index routes.
+  build: { format: "preserve" },
+  trailingSlash: "ignore",
   integrations: [
     sitemap({
       namespaces: { news: false, xhtml: false, image: false, video: false },
+      filter: (page) => !page.endsWith("/writing.html"),
       serialize(item) {
         const url = new URL(item.url);
-        if (url.pathname !== "/" && !url.pathname.endsWith(".html")) {
+        if (url.pathname === "/") return item;
+        if (DIRECTORY_PREFIXES.some((prefix) => url.pathname === prefix || url.pathname.startsWith(prefix))) {
+          if (!url.pathname.endsWith("/")) url.pathname = `${url.pathname}/`;
+        } else if (!url.pathname.endsWith(".html")) {
           url.pathname = `${url.pathname}.html`;
-          item.url = url.href;
         }
+        item.url = url.href;
         return item;
       },
     }),

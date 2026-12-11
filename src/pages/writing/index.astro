@@ -1,0 +1,140 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard, { type MediumPost } from "../../components/writing/ArticleCard.astro";
+import { pageMeta } from "../../data/pages";
+import { articlePath, LINKEDIN, MEDIUM, ROS_INDUSTRIAL_2022, ROSCON_INDIA_2023 } from "../../data/site";
+import mediumPosts from "../../data/medium-posts.json";
+
+const meta = pageMeta("writing");
+const articles = (await getCollection("writing")).sort((first, second) => first.data.order - second.data.order);
+
+const guideGroups = [
+  { key: "shipping-and-fleets", title: "Shipping & scaling fleets" },
+  { key: "containers-and-linux", title: "Containers & Linux on the robot" },
+  { key: "role-and-career", title: "Role & career" },
+] as const;
+
+// Match original story IDs even if the cached feed uses a different hostname or tracking parameters.
+const storyId = (url: string) => new URL(url).pathname.match(/[a-f0-9]{12}\/?$/i)?.[0].replace(/\/$/, "");
+const localStories = new Set(articles.flatMap(({ data }) => data.mediumSources).map(storyId).filter(Boolean));
+const posts = (mediumPosts as MediumPost[]).filter((post) => !localStories.has(storyId(post.url)));
+---
+<BaseLayout {...meta} active="writing" bodyClass={meta.bodyClass}>
+  <section class="page-intro writing-intro" id="writing" aria-labelledby="writing-title">
+    <h1 id="writing-title">Writing &amp; learning.</h1>
+    <p>Practical guides, talks, and field notes from building robots and getting software onto them.</p>
+    <nav class="chapter-nav" aria-label="Writing sections">
+      <a href="#guides">Guides</a>
+      <a href="#talks">Talks &amp; workshops</a>
+      <a href="#more-writing">More writing</a>
+      <a href="#stay-in-touch">Stay in touch</a>
+    </nav>
+  </section>
+
+  <section class="section writing-section" id="guides" aria-labelledby="guides-title">
+    <h2 id="guides-title">Robotics DevOps guides</h2>
+    {guideGroups.map(({ key, title }) => {
+      const groupArticles = articles.filter(({ data }) => data.group === key);
+      return (
+        <div class="writing-group">
+          <h3 class="writing-group-title">{title}</h3>
+          <ul class="writing-list">
+            {groupArticles.map(({ id, data }) => (
+              <li class="writing-item">
+                <a class="writing-item-link" href={articlePath(id)}>
+                  <span>{data.title}</span>
+                  <span class="arrow" aria-hidden="true"></span>
+                </a>
+                <p class="writing-summary">{data.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </section>
+
+  <section class="section writing-section" id="talks" aria-labelledby="talks-title">
+    <h2 id="talks-title">Talks &amp; workshops</h2>
+    <ul class="writing-list writing-list-standalone">
+      <li class="writing-item">
+        <a class="writing-item-link" href={ROSCON_INDIA_2023}>
+          <span>DevOps for Robotics: How to Scale Robot Software Deployment</span>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+        <p class="writing-meta">ROSCon India 2023 · Bengaluru · 19 min video &amp; transcript</p>
+        <p class="writing-summary">Automating ROS deployments at Fraunhofer IPA with Docker, GitHub Actions, and Ansible—and why that led to Robotair.</p>
+      </li>
+      <li class="writing-item">
+        <a class="writing-item-link" href={ROS_INDUSTRIAL_2022}>
+          <span>Integrating a Manipulation Robot Cell with ROS 2 Humble &amp; MoveIt 2</span>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+        <p class="writing-meta">ROS-Industrial Conference 2022 · Stuttgart · 25 min workshop &amp; transcript</p>
+        <p class="writing-summary">Step-by-step UR5e and Schunk EGP 50 bring-up from SolidWorks CAD and Xacro to MoveIt 2 and real hardware, with Christoph Hellmann Santos.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section writing-section" id="more-writing" aria-labelledby="more-writing-title">
+    <h2 id="more-writing-title">More writing</h2>
+    {posts.length > 0 && (
+      <div class="writing-group">
+        <div class="writing-group-header">
+          <h3 class="writing-group-title">On Medium</h3>
+          <div class="writing-group-links">
+            <a href={MEDIUM}>All stories <span class="arrow diagonal" aria-hidden="true"></span></a>
+            <a href="https://rragesh.medium.com/feed">RSS</a>
+          </div>
+        </div>
+        <div class="writing-list compact-list" id="articles">
+          {posts.map((post) => <ArticleCard post={post} />)}
+        </div>
+      </div>
+    )}
+    <div class="writing-group">
+      <h3 class="writing-group-title">On LinkedIn</h3>
+      <ul class="writing-list compact-list">
+        <li class="writing-item compact-item">
+          <a class="writing-item-link" href="https://www.linkedin.com/pulse/open-source-tools-robot-devops-pipeline-ragesh-ramachandran">
+            <span>Open source tools in Robot DevOps pipeline</span>
+            <span class="arrow diagonal" aria-hidden="true"></span>
+          </a>
+          <p class="writing-meta">Tooling across the robot software delivery lifecycle</p>
+        </li>
+        <li class="writing-item compact-item">
+          <a class="writing-item-link" href="https://www.linkedin.com/pulse/continuous-integration-deployment-robotics-ragesh-ramachandran">
+            <span>Continuous Integration and Deployment in Robotics</span>
+            <span class="arrow diagonal" aria-hidden="true"></span>
+          </a>
+          <p class="writing-meta">CI/CD practices for robotics teams</p>
+        </li>
+        <li class="writing-item compact-item">
+          <a class="writing-item-link" href="https://www.linkedin.com/pulse/deploying-ros2-packages-using-ansible-ragesh-ramachandran">
+            <span>Deploying ROS2 packages using Ansible</span>
+            <span class="arrow diagonal" aria-hidden="true"></span>
+          </a>
+          <p class="writing-meta">Automating ROS 2 deployments</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section continue-reading stay-in-touch" id="stay-in-touch" aria-labelledby="stay-in-touch-title">
+    <h2 id="stay-in-touch-title">Let’s keep the conversation going.</h2>
+    <p>Working through a similar problem? Have a different take? I’d enjoy comparing notes.</p>
+    <div class="stay-in-touch-options">
+      <div>
+        <h3>Keep learning with me.</h3>
+        <p>Follow my writing on robotics and software delivery. On Medium, choose Follow and turn on email notifications to subscribe.</p>
+        <a class="button primary-button" href={MEDIUM}>Subscribe on Medium <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <div>
+        <h3>Say hello.</h3>
+        <p>Tell me what you’re building, a challenge you’re working through, or an idea from the writing you’d like to discuss.</p>
+        <a class="button" href={LINKEDIN}>Connect on LinkedIn <span class="arrow diagonal" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

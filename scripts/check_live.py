@@ -12,6 +12,12 @@ from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
 
 CANONICAL = 'https://rragesh.github.io/'
+WRITING_URL = CANONICAL + 'writing/'
+TALKS_PREFIX = CANONICAL + 'talks/'
+TALK_URLS = (
+    TALKS_PREFIX + 'roscon-india-2023/',
+    TALKS_PREFIX + 'ros-industrial-2022-manipulation-workshop/',
+)
 LINKEDIN = 'https://www.linkedin.com/in/ragesh-ramachandran/'
 MEDIUM = 'https://rragesh.medium.com/'
 SITEMAP_NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
@@ -58,8 +64,12 @@ def validate_html(document, canonical, header_robots=''):
     nodes = [node for schema in page.schemas for node in schema.get('@graph', [])]
     if canonical in (CANONICAL, CANONICAL + 'about.html', CANONICAL + 'how-i-work.html'):
         expected_type = 'ProfilePage'
-    elif canonical in (CANONICAL + 'work.html', CANONICAL + 'writing.html'):
+    elif canonical in (CANONICAL + 'work.html', WRITING_URL):
         expected_type = 'CollectionPage'
+    elif canonical.startswith(TALKS_PREFIX):
+        expected_type = 'VideoObject'
+    elif canonical.startswith(WRITING_URL):
+        expected_type = 'BlogPosting'
     else:
         expected_type = 'CreativeWork'
     if not any(node.get('@type') == expected_type for node in nodes):
@@ -124,6 +134,11 @@ def main():
         urls = resolve_sitemap_urls(sitemap_text, base)
         if CANONICAL not in urls or len(urls) != len(set(urls)):
             raise ValueError('Sitemap must include the homepage and contain no duplicates')
+        for talk_url in TALK_URLS:
+            if talk_url not in urls:
+                raise ValueError(f'Sitemap must include watch page {talk_url}')
+        if WRITING_URL not in urls or not any(url.startswith(WRITING_URL) and url != WRITING_URL for url in urls):
+            raise ValueError('Sitemap must include Writing and its articles')
         for canonical in urls:
             if not canonical.startswith(CANONICAL):
                 raise ValueError(f'Unexpected sitemap domain: {canonical}')

@@ -8,6 +8,7 @@ Project photographs were already present at repository revision `e60b4e5`. The o
 | `src/assets/ragesh-roscon-2023.webp` | Owner-supplied 2000 × 1333 photograph of Ragesh speaking at ROSCon India 2023; related recording: `https://www.youtube.com/watch?v=p302LwKIhQg` | Speaker-centered crop, 800 × 1000 WebP; no generative edits. Homepage portrait, resized responsively by Astro |
 | `public/img/optimized/ragesh-roscon-2023.webp` | Same crop | Stable public URL used as the Person `image` in structured data |
 | `public/img/optimized/ragesh-roscon-2023-social.jpg` | Same owner-supplied ROSCon India 2023 photograph | 1200 × 630 social crop, JPEG; no generative edits |
+| `public/img/optimized/ros-industrial-2022-social.jpg` | Official ROS-I Consortium YouTube thumbnail (`https://i.ytimg.com/vi/1AGtBWfMwZk/maxresdefault.jpg`) from Ragesh Ramachandran and Christoph Hellmann Santos's ROS-Industrial Conference 2022 workshop | Unmodified 1280 × 720 JPEG social preview for the workshop watch page |
 | `public/img/optimized/roveruk.webp` | `src/assets/work/roveruk.jpg` | WebP conversion; stable social-preview URL for My story |
 | `src/assets/medium/*.webp` | Individual `image` URLs in `src/data/medium-posts.json` | Bounded to 800 × 600, WebP conversion, by `scripts/update-medium.mjs` |
 | `public/img/exp/*.pdf` | Project publications | Unmodified |

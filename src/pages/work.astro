@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContinueReading from "../components/ContinueReading.astro";
 import { pageMeta } from "../data/pages";
-import { LINKEDIN } from "../data/site";
+import { articlePath, LINKEDIN, ROS_INDUSTRIAL_2022 } from "../data/site";
 
 const meta = pageMeta("work");
 ---
@@ -15,7 +15,7 @@ const meta = pageMeta("work");
       <a class="button primary-button" href="#start">Discuss your deployment <span class="arrow" aria-hidden="true"></span></a>
       <a class="text-link" href="#expertise">See ways to work together <span class="arrow" aria-hidden="true"></span></a>
     </div>
-    <p class="work-proof">The infrastructure I’ve built has supported <strong>over 100,000 software deliveries</strong> across multiple continents. <a href="#exp">Explore the experience behind it</a>.</p>
+    <p class="work-proof">The infrastructure I’ve built has supported <strong>over 100,000 software deliveries</strong> across multiple continents. <a href="#exp">Explore the experience behind it</a> or read my <a href={articlePath("robotics-devops-engineer")}>Robotics DevOps Engineer FAQ</a>.</p>
     <nav class="chapter-nav" aria-label="Work sections"><a href="#deployment-gaps">Deployment challenges</a><a href="#exp">Experience</a><a href="#faq">Questions</a></nav>
   </section>
 
@@ -223,7 +223,7 @@ const meta = pageMeta("work");
       <div class="experience-content">
         <p>I developed and deployed ROS 2 systems with industrial partners,
           built CI/CD workflows, and delivered ROS-Industrial training to
-          help teams operate the systems themselves.</p>
+          help teams operate the systems themselves, including our <a href={ROS_INDUSTRIAL_2022}>ROS 2 Humble &amp; MoveIt 2 UR5e manipulation workshop</a>.</p>
       </div>
     </article>
   </section>
