@@ -6,6 +6,7 @@ export const ROBOTAIR_URL = "https://robotair.io/";
 export const WRITING = "/writing/";
 export const STAY_IN_TOUCH = `${WRITING}#stay-in-touch`;
 export const ROSCON_INDIA_2023 = "/talks/roscon-india-2023/";
+export const ROS_INDUSTRIAL_2022 = "/talks/ros-industrial-2022-manipulation-workshop/";
 export const PERSON_ID = `${BASE}#ragesh`;
 export const ROBOTAIR_ID = `${BASE}#robotair`;
 export const GOOGLE_SITE_VERIFICATION = "K6vXoyADUXSxY4u8uVKJPiKUSXMnxKISFHwJyM7cCKU";

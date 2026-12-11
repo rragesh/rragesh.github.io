@@ -24,7 +24,11 @@ WRITING = '/writing/'
 WRITING_FILE = 'writing/index.html'
 STAY_IN_TOUCH = WRITING + '#stay-in-touch'
 MAIN_PAGES = ('index.html', 'about.html', 'work.html', WRITING_FILE, 'how-i-work.html')
-TALK_FILE = 'talks/roscon-india-2023/index.html'
+ROSCON_TALK_FILE = 'talks/roscon-india-2023/index.html'
+TALK_FILES = (
+    ROSCON_TALK_FILE,
+    'talks/ros-industrial-2022-manipulation-workshop/index.html',
+)
 NAVIGATION = ['/', '/about.html', '/work.html', '/how-i-work.html', WRITING, STAY_IN_TOUCH]
 # HTML files that are published but are not portfolio pages.
 NON_PAGE_HTML = {
@@ -224,7 +228,7 @@ def check(dist):
     article_paths = [f'{WRITING}{source.stem}/' for source in sorted((ROOT / 'src/content/writing').glob('*.md'))]
     article_files = [path.lstrip('/') + 'index.html' for path in article_paths]
     pages = {}
-    expected_files = [dist / name for name in (*MAIN_PAGES, TALK_FILE, *article_files)] + [dist / 'projects' / f'{slug}.html' for slug in project_index]
+    expected_files = [dist / name for name in (*MAIN_PAGES, *TALK_FILES, *article_files)] + [dist / 'projects' / f'{slug}.html' for slug in project_index]
     for path in [*expected_files, *sorted((dist / 'projects').glob('*.html'))]:
         if path.resolve() in pages:
             continue
@@ -240,7 +244,7 @@ def check(dist):
     for path, page in pages.items():
         relative = path.relative_to(dist).as_posix()
         in_projects = path.parent.name == 'projects'
-        is_talk = relative == TALK_FILE
+        is_talk = relative in TALK_FILES
         is_article = relative in article_files
         canonical_path = '/' + relative.removesuffix('index.html') if path.name == 'index.html' else '/' + relative
         title = ''.join(page.title).strip()
@@ -325,7 +329,10 @@ def check(dist):
                 page.errors.append('Watch page schema must identify its canonical URL and video')
             if not all(video.get(key) for key in ('name', 'thumbnailUrl', 'uploadDate', 'duration', 'embedUrl')):
                 page.errors.append('VideoObject must describe the recording and its publication metadata')
-            if video.get('embedUrl') != page.video_player or video.get('author', {}).get('@id') != BASE + '#ragesh':
+            raw_authors = video.get('author')
+            author_nodes = raw_authors if isinstance(raw_authors, list) else [raw_authors] if isinstance(raw_authors, dict) else []
+            has_ragesh_author = any(a.get('@id') == BASE + '#ragesh' for a in author_nodes if isinstance(a, dict))
+            if video.get('embedUrl') != page.video_player or not has_ragesh_author:
                 page.errors.append('VideoObject must match the titled iframe and identify the speaker')
             clips = video.get('hasPart', [])
             offsets = [clip.get('startOffset') for clip in clips]
@@ -364,9 +371,12 @@ def check(dist):
         if not page.return_links or page.return_links[0] != following or following not in page.primary_links:
             errors.append(f'{current}: closing primary action must continue to {following}')
     writing = page_at(WRITING_FILE)
-    for source in (home, writing):
-        if '/' + TALK_FILE.removesuffix('index.html') not in source.links:
-            errors.append(f'{source.path.name} must link to the ROSCon watch page')
+    if '/' + ROSCON_TALK_FILE.removesuffix('index.html') not in home.links:
+        errors.append('index.html must link to the ROSCon watch page')
+    for talk_file in TALK_FILES:
+        talk_path = '/' + talk_file.removesuffix('index.html')
+        if talk_path not in writing.links:
+            errors.append(f'Writing must link to talk page {talk_path}')
     if writing.connection_links != [MEDIUM, LINKEDIN]:
         errors.append('Writing must end with Medium subscription and LinkedIn connection destinations')
     if any(writing.links.count(path) != 1 for path in article_paths):

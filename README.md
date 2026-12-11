@@ -7,9 +7,9 @@ The personal site of [Ragesh Ramachandran](https://rragesh.github.io/), organize
 - `index.html` — Home: who Ragesh is and where to explore next.
 - `about.html` — My story: the personal robotics journey, with all nine earlier projects linked within their relevant chapters.
 - `work.html` — Work: customer outcomes, deployment challenges, concrete engagement options, professional experience, and a direct LinkedIn invitation.
-- `/writing/` — Writing: full guides on this site, Medium previews for stories without a site edition, and a link to the ROSCon talk. `/writing.html` forwards existing bookmarks.
+- `/writing/` — Writing: full guides on this site, Medium previews for stories without a site edition, and links to conference talks and workshops. `/writing.html` forwards existing bookmarks.
 - `/writing/<slug>/` — individual guides rendered from Markdown in `src/content/writing/`.
-- `/talks/roscon-india-2023/` — ROSCon India 2023 recording, overview, timestamped chapters, and edited transcript.
+- `/talks/roscon-india-2023/` and `/talks/ros-industrial-2022-manipulation-workshop/` — conference talk and workshop watch pages with overviews, timestamped chapters, and edited transcripts.
 - `how-i-work.html` — How I work: working principles, communication preferences, team fit, and a direct LinkedIn invitation. Supporting source references live in development notes.
 - `projects/*.html` — individual projects, with My story active in navigation and breadcrumbs/return links to their story chapter.
 

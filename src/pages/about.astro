@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContinueReading from "../components/ContinueReading.astro";
 import { pageMeta } from "../data/pages";
+import { ROS_INDUSTRIAL_2022 } from "../data/site";
 import roverUk from "../assets/work/roveruk.jpg";
 import localize from "../assets/work/localize.png";
 
@@ -115,8 +116,8 @@ const photoSizes = "(max-width: 800px) 100vw, 720px";
         The people responsible for the system need to understand what they
         are running and how to keep it working.</p>
       <p>Alongside the robotics applications, I began building CI/CD and
-        deployment workflows. Through ROS-Industrial, I also delivered ROS 2
-        training and technical guidance to industry partners. Building the
+        deployment workflows. Through ROS-Industrial, I also delivered <a href={ROS_INDUSTRIAL_2022}>ROS 2
+        training and technical workshops</a> to industry partners. Building the
         system and helping another team take ownership of it became connected
         parts of my work.</p>
       <p>This is where deployment became central to my thinking. The value of

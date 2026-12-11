@@ -13,7 +13,11 @@ import xml.etree.ElementTree as ET
 
 CANONICAL = 'https://rragesh.github.io/'
 WRITING_URL = CANONICAL + 'writing/'
-ROSCON_WATCH_URL = CANONICAL + 'talks/roscon-india-2023/'
+TALKS_PREFIX = CANONICAL + 'talks/'
+TALK_URLS = (
+    TALKS_PREFIX + 'roscon-india-2023/',
+    TALKS_PREFIX + 'ros-industrial-2022-manipulation-workshop/',
+)
 LINKEDIN = 'https://www.linkedin.com/in/ragesh-ramachandran/'
 MEDIUM = 'https://rragesh.medium.com/'
 SITEMAP_NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
@@ -62,7 +66,7 @@ def validate_html(document, canonical, header_robots=''):
         expected_type = 'ProfilePage'
     elif canonical in (CANONICAL + 'work.html', WRITING_URL):
         expected_type = 'CollectionPage'
-    elif canonical == ROSCON_WATCH_URL:
+    elif canonical.startswith(TALKS_PREFIX):
         expected_type = 'VideoObject'
     elif canonical.startswith(WRITING_URL):
         expected_type = 'BlogPosting'
@@ -130,8 +134,9 @@ def main():
         urls = resolve_sitemap_urls(sitemap_text, base)
         if CANONICAL not in urls or len(urls) != len(set(urls)):
             raise ValueError('Sitemap must include the homepage and contain no duplicates')
-        if ROSCON_WATCH_URL not in urls:
-            raise ValueError('Sitemap must include the ROSCon India watch page')
+        for talk_url in TALK_URLS:
+            if talk_url not in urls:
+                raise ValueError(f'Sitemap must include watch page {talk_url}')
         if WRITING_URL not in urls or not any(url.startswith(WRITING_URL) and url != WRITING_URL for url in urls):
             raise ValueError('Sitemap must include Writing and its articles')
         for canonical in urls:

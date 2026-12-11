@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCard, { type MediumPost } from "../../components/writing/ArticleCard.astro";
 import { pageMeta } from "../../data/pages";
-import { articlePath, LINKEDIN, MEDIUM, ROSCON_INDIA_2023 } from "../../data/site";
+import { articlePath, LINKEDIN, MEDIUM, ROS_INDUSTRIAL_2022, ROSCON_INDIA_2023 } from "../../data/site";
 import mediumPosts from "../../data/medium-posts.json";
 
 const meta = pageMeta("writing");
@@ -70,9 +70,17 @@ const posts = (mediumPosts as MediumPost[]).filter((post) => !localStories.has(s
       </ul>
     </details>
     <section class="talk-summary" id="talks" aria-labelledby="talks-title">
-      <h2 id="talks-title">ROSCon India 2023 talk</h2>
-      <p>I shared how I automated ROS deployments at Fraunhofer IPA and how that work inspired Robotair.</p>
-      <a class="text-link" href={ROSCON_INDIA_2023}>Watch the talk and read the transcript <span class="arrow" aria-hidden="true"></span></a>
+      <h2 id="talks-title">Talks &amp; workshops</h2>
+      <ul class="writing-guides talk-list">
+        <li>
+          <h3><a href={ROSCON_INDIA_2023}>DevOps for Robotics: How to Scale Robot Software Deployment</a></h3>
+          <p>ROSCon India 2023 · Bengaluru — automating ROS deployments at Fraunhofer IPA with Docker, GitHub Actions, and Ansible, and why that led to Robotair.</p>
+        </li>
+        <li>
+          <h3><a href={ROS_INDUSTRIAL_2022}>Integrating a Manipulation Robot Cell with ROS 2 Humble &amp; MoveIt 2</a></h3>
+          <p>ROS-Industrial Conference 2022 · Stuttgart — step-by-step UR5e and Schunk EGP 50 workcell bring-up from SolidWorks CAD and Xacro to MoveIt 2 and real hardware, with Christoph Hellmann Santos.</p>
+        </li>
+      </ul>
     </section>
   </section>
   <section class="section continue-reading stay-in-touch" id="stay-in-touch" aria-labelledby="stay-in-touch-title">

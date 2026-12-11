@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContinueReading from "../components/ContinueReading.astro";
 import { pageMeta } from "../data/pages";
-import { articlePath, LINKEDIN } from "../data/site";
+import { articlePath, LINKEDIN, ROS_INDUSTRIAL_2022 } from "../data/site";
 
 const meta = pageMeta("work");
 ---
@@ -223,7 +223,7 @@ const meta = pageMeta("work");
       <div class="experience-content">
         <p>I developed and deployed ROS 2 systems with industrial partners,
           built CI/CD workflows, and delivered ROS-Industrial training to
-          help teams operate the systems themselves.</p>
+          help teams operate the systems themselves, including our <a href={ROS_INDUSTRIAL_2022}>ROS 2 Humble &amp; MoveIt 2 UR5e manipulation workshop</a>.</p>
       </div>
     </article>
   </section>

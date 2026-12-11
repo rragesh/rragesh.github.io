@@ -270,10 +270,16 @@ p {
 .talk-summary h2 {
   font-size: 26px;
 }
+.talk-summary .talk-list {
+  margin: 16px 0 0;
+}
 .talk-summary p {
   margin-top: 10px;
   font-size: 16px;
   color: var(--muted);
+}
+.talk-summary .talk-list p {
+  margin-top: 4px;
 }
 .resource-list {
   list-style: none;
@@ -941,7 +947,7 @@ figcaption span {
 .talk-page .transcript h3 + p {
   margin-top: 12px;
 }
-.talk-page .transcript code {
+.talk-page code {
   overflow-wrap: anywhere;
 }
 .project-return {
