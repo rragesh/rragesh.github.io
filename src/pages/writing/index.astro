@@ -10,6 +10,7 @@ const meta = pageMeta("writing");
 const articles = (await getCollection("writing")).sort((first, second) => first.data.order - second.data.order);
 
 const guideGroups = [
+  { key: "container-fundamentals", title: "Containers & Kubernetes from scratch" },
   { key: "shipping-and-fleets", title: "Shipping & scaling fleets" },
   { key: "containers-and-linux", title: "Containers & Linux on the robot" },
   { key: "role-and-career", title: "Role & career" },

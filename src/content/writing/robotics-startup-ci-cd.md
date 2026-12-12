@@ -5,7 +5,7 @@ description: 'Why robotics startups need CI/CD from day one: what breaks with ma
 summary: What breaks with manual SSH updates, a five-day ROS 2 setup, and what not to overbuild.
 group: shipping-and-fleets
 author: Ragesh Ramachandran
-order: 3
+order: 5
 mediumSources:
 - https://medium.com/robotair/why-your-robotics-startup-needs-ci-cd-from-day-one-1db08d4ac689
 - https://rragesh.medium.com/ci-cd-in-robotics-7761c7b4406b
@@ -46,6 +46,55 @@ Software teams lump "CI/CD" into one word, so let's split the three parts cleanl
 
 **For a robotics startup, automate Continuous Integration and Continuous Delivery on day one, and keep a human button press before updating a physical robot.** A robot has motors, batteries, and people standing near it. You want packaging to be automatic and activation to be deliberate.
 
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 01 · Delivery boundary</p>
+    <p class="diagram-heading">Automate packaging end to end; gate activation on physical hardware</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 228" role="img" aria-labelledby="sc1-delivery-gate-title sc1-delivery-gate-desc">
+      <title id="sc1-delivery-gate-title">Continuous Integration and Continuous Delivery with a human gate before live robots</title>
+      <desc id="sc1-delivery-gate-desc">Every commit runs automated CI build and tests and Continuous Delivery image publishing, then pauses at a focal human approval gate before updating an idle physical robot.</desc>
+      <defs>
+        <pattern id="sc1-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+        <marker id="sc1-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-arrow"/></marker>
+        <marker id="sc1-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-arrow-accent"/></marker>
+      </defs>
+      <rect width="660" height="228" class="dg-bg"/>
+      <rect width="660" height="228" fill="url(#sc1-dots)" opacity="0.55"/>
+      <rect x="20" y="24" width="424" height="140" rx="8" class="dg-zone"/>
+      <rect x="32" y="28" width="164" height="12" rx="2" class="dg-mask"/>
+      <text x="114" y="37" text-anchor="middle" class="dg-tag">100% AUTOMATED ON MERGE</text>
+      <line x1="140" y1="100" x2="176" y2="100" class="dg-line" marker-end="url(#sc1-arrow)"/>
+      <line x1="308" y1="100" x2="340" y2="100" class="dg-line" marker-end="url(#sc1-arrow)"/>
+      <line x1="428" y1="100" x2="492" y2="100" class="dg-line-accent" marker-end="url(#sc1-arrow-accent)"/>
+      <rect x="444" y="78" width="40" height="14" rx="2" class="dg-mask"/>
+      <text x="464" y="88" text-anchor="middle" class="dg-edge-focal">GATE</text>
+      <rect x="32" y="68" width="108" height="64" rx="6" class="dg-mask"/>
+      <rect x="32" y="68" width="108" height="64" rx="6" class="dg-node"/>
+      <text x="86" y="96" text-anchor="middle" class="dg-name">CI Build</text>
+      <text x="86" y="114" text-anchor="middle" class="dg-sub">colcon + tests</text>
+      <rect x="176" y="68" width="132" height="64" rx="6" class="dg-mask"/>
+      <rect x="176" y="68" width="132" height="64" rx="6" class="dg-node"/>
+      <text x="242" y="96" text-anchor="middle" class="dg-name">Delivery</text>
+      <text x="242" y="114" text-anchor="middle" class="dg-sub">image + GIT_SHA</text>
+      <rect x="340" y="68" width="88" height="64" rx="6" class="dg-mask"/>
+      <rect x="340" y="68" width="88" height="64" rx="6" class="dg-focal"/>
+      <text x="384" y="96" text-anchor="middle" class="dg-name-focal">Approve</text>
+      <text x="384" y="114" text-anchor="middle" class="dg-sub-focal">when idle</text>
+      <rect x="492" y="68" width="148" height="64" rx="6" class="dg-mask"/>
+      <rect x="492" y="68" width="148" height="64" rx="6" class="dg-node"/>
+      <text x="566" y="96" text-anchor="middle" class="dg-name">Physical robot</text>
+      <text x="566" y="114" text-anchor="middle" class="dg-sub">motors &amp; sensors</text>
+      <line x1="20" y1="184" x2="640" y2="184" class="dg-rule"/>
+      <rect x="20" y="196" width="14" height="10" rx="2" class="dg-focal"/>
+      <text x="40" y="205" class="dg-legend">Focal: deliberate release trigger while docked</text>
+      <text x="640" y="205" text-anchor="end" class="dg-callout">Never update mid-mission.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Continuous Delivery, deliberate deployment.</strong> Every green merge produces a ready-to-run image immediately without risking a moving robot.</figcaption>
+</figure>
+
 ---
 
 ## A practical five-day CI/CD setup for a small ROS 2 team
@@ -64,6 +113,68 @@ If you want copy-pasteable code for Days 2 through 5 (including a multi-stage RO
 
 > **Tip for fast local dev:** if rebuilding heavy Docker dev containers on laptops is slowing your engineers down, look at [Pixi with RoboStack](https://rragesh.medium.com/faster-ros2-development-with-pixi-8b59ba98f32b) for fast, lockfile-pinned local builds and CI tests, then wrap that same lockfile in a thin Docker image for robot deployment.
 
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 02 · Five-day rollout</p>
+    <p class="diagram-heading">One week from manual SSH edits to verified one-minute rollbacks</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 248" role="img" aria-labelledby="sc2-five-day-steps-title sc2-five-day-steps-desc">
+      <title id="sc2-five-day-steps-title">Five-day ROS 2 startup CI/CD implementation steps</title>
+      <desc id="sc2-five-day-steps-desc">Day 1 locks environment in Git, Day 2 automates PR builds, focal Day 3 publishes versioned container images, Day 4 adds a ROS smoke check, and Day 5 rehearses rollback.</desc>
+      <defs>
+        <pattern id="sc2-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+      </defs>
+      <rect width="660" height="248" class="dg-bg"/>
+      <rect width="660" height="248" fill="url(#sc2-dots)" opacity="0.55"/>
+      <rect x="30" y="72" width="120" height="32" class="dg-zone"/>
+      <rect x="150" y="72" width="120" height="32" class="dg-zone"/>
+      <rect x="270" y="72" width="120" height="32" class="dg-focal"/>
+      <rect x="390" y="72" width="120" height="32" class="dg-zone"/>
+      <rect x="510" y="72" width="120" height="32" class="dg-zone"/>
+      <g text-anchor="middle">
+        <text x="90" y="36" class="dg-tag">D1</text><line x1="90" y1="44" x2="90" y2="64" class="dg-line"/>
+        <text x="210" y="36" class="dg-tag">D2</text><line x1="210" y1="44" x2="210" y2="64" class="dg-line"/>
+        <text x="330" y="36" class="dg-tag-focal">D3</text><line x1="330" y1="44" x2="330" y2="64" class="dg-line-accent"/>
+        <text x="450" y="36" class="dg-tag">D4</text><line x1="450" y1="44" x2="450" y2="64" class="dg-line"/>
+        <text x="570" y="36" class="dg-tag">D5</text><line x1="570" y1="44" x2="570" y2="64" class="dg-line"/>
+      </g>
+      <circle cx="90" cy="88" r="20" class="dg-mask"/><circle cx="90" cy="88" r="20" class="dg-node"/>
+      <circle cx="210" cy="88" r="20" class="dg-mask"/><circle cx="210" cy="88" r="20" class="dg-node"/>
+      <circle cx="330" cy="88" r="20" class="dg-mask"/><circle cx="330" cy="88" r="20" class="dg-focal"/>
+      <circle cx="450" cy="88" r="20" class="dg-mask"/><circle cx="450" cy="88" r="20" class="dg-node"/>
+      <circle cx="570" cy="88" r="20" class="dg-mask"/><circle cx="570" cy="88" r="20" class="dg-node"/>
+      <g text-anchor="middle">
+        <text x="90" y="92" class="dg-tag">GIT</text>
+        <text x="210" y="92" class="dg-tag">CI</text>
+        <text x="330" y="92" class="dg-tag-focal">IMG</text>
+        <text x="450" y="92" class="dg-tag">CHK</text>
+        <text x="570" y="92" class="dg-tag">REV</text>
+        <text x="90" y="136" class="dg-name">Lock env</text>
+        <text x="90" y="154" class="dg-sub">Dockerfile /</text>
+        <text x="90" y="170" class="dg-sub">pixi.lock</text>
+        <text x="210" y="136" class="dg-name">PR checks</text>
+        <text x="210" y="154" class="dg-sub">rosdep + build</text>
+        <text x="210" y="170" class="dg-sub">+ colcon test</text>
+        <text x="330" y="136" class="dg-name-focal">Ship image</text>
+        <text x="330" y="154" class="dg-sub-focal">version + SHA</text>
+        <text x="330" y="170" class="dg-sub-focal">no :latest</text>
+        <text x="450" y="136" class="dg-name">Smoke gate</text>
+        <text x="450" y="154" class="dg-sub">topic health /</text>
+        <text x="450" y="170" class="dg-sub">bag replay</text>
+        <text x="570" y="136" class="dg-name">Rollback drill</text>
+        <text x="570" y="154" class="dg-sub">break config,</text>
+        <text x="570" y="170" class="dg-sub">revert &lt;1 min</text>
+      </g>
+      <line x1="20" y1="206" x2="640" y2="206" class="dg-rule"/>
+      <circle cx="28" cy="224" r="6" class="dg-focal"/>
+      <text x="42" y="228" class="dg-legend">Focal: stops compiling on the robot forever</text>
+      <text x="640" y="228" text-anchor="end" class="dg-callout">No dedicated platform team needed.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Small habits compound immediately.</strong> By Friday, any teammate can deploy a versioned artifact and recover from a bad config without tribal knowledge.</figcaption>
+</figure>
+
 ---
 
 ## Layer your tests where they pay off
@@ -75,6 +186,48 @@ Don't try to simulate an entire warehouse in week one. Add tests in order of spe
 - **Before field rollout:** a cold boot and functional check on a real bench or lab robot using the exact container digest you plan to ship. Simulation catches math and logic regressions; only real hardware catches serial permissions, USB bus resets, and camera driver mismatches.
 
 One security habit worth adding early: keep robot SSH keys and production registry credentials **out** of pull-request CI jobs, and if you hook a self-hosted runner up to test hardware, isolate it from customer networks.
+
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 03 · Layered verification</p>
+    <p class="diagram-heading">Match each test tier to the bugs only that layer can catch</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 256" role="img" aria-labelledby="sc3-test-layers-title sc3-test-layers-desc">
+      <title id="sc3-test-layers-title">Three layered robotics test tiers from PR checks to bench hardware</title>
+      <desc id="sc3-test-layers-desc">Three stacked test layers: top L3 bench hardware catches serial, USB, and camera driver issues before rollout; middle L2 merge/nightly runs launch tests and MCAP replays; focal bottom L1 runs lint and fast unit tests on every PR.</desc>
+      <defs>
+        <pattern id="sc3-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+      </defs>
+      <rect width="660" height="256" class="dg-bg"/>
+      <rect width="660" height="256" fill="url(#sc3-dots)" opacity="0.55"/>
+      <text x="48" y="34" text-anchor="middle" class="dg-tag">REALISM</text>
+      <line x1="48" y1="46" x2="48" y2="192" class="dg-line"/>
+      <polygon points="44,50 52,50 48,42" class="dg-arrow"/>
+      <text x="48" y="210" text-anchor="middle" class="dg-tag">SPEED</text>
+      <rect x="96" y="36" width="544" height="52" rx="4" class="dg-mask"/>
+      <rect x="96" y="36" width="544" height="52" rx="4" class="dg-node"/>
+      <text x="112" y="66" class="dg-tag">L3 · BENCH ROBOT</text>
+      <text x="248" y="66" class="dg-name">Real hardware cold-boot</text>
+      <text x="624" y="66" text-anchor="end" class="dg-sub">USB, serial &amp; camera drivers</text>
+      <rect x="96" y="92" width="544" height="52" rx="4" class="dg-mask"/>
+      <rect x="96" y="92" width="544" height="52" rx="4" class="dg-node"/>
+      <text x="112" y="122" class="dg-tag">L2 · MERGE / NIGHT</text>
+      <text x="248" y="122" class="dg-name">Launch tests &amp; MCAP replay</text>
+      <text x="624" y="122" text-anchor="end" class="dg-sub">topics, TF &amp; perception</text>
+      <rect x="96" y="148" width="544" height="52" rx="4" class="dg-mask"/>
+      <rect x="96" y="148" width="544" height="52" rx="4" class="dg-focal"/>
+      <text x="112" y="178" class="dg-tag-focal">L1 · EVERY PR</text>
+      <text x="248" y="178" class="dg-name-focal">Compiler, lint &amp; unit tests</text>
+      <text x="624" y="178" text-anchor="end" class="dg-sub-focal">seconds in cloud CI</text>
+      <line x1="20" y1="220" x2="640" y2="220" class="dg-rule"/>
+      <rect x="20" y="232" width="14" height="10" rx="2" class="dg-focal"/>
+      <text x="40" y="241" class="dg-legend">Focal: fast feedback gate on every pull request</text>
+      <text x="640" y="241" text-anchor="end" class="dg-callout">Simulation catches math; hardware catches drivers.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Speed at the bottom, physical truth at the top.</strong> Start with one fast PR check and one recorded bag from a real bug—don't spend months building a giant simulator first.</figcaption>
+</figure>
 
 ---
 

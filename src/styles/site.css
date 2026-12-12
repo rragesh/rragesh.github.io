@@ -37,6 +37,19 @@
   --soft: #eaf2f3;
   --sky: #c6e6ef;
   --focus: #8d4300;
+  --dg-paper: #fafbf9;
+  --dg-surface: #ffffff;
+  --dg-zone: #f1f6f7;
+  --dg-ink: #263b45;
+  --dg-muted: #4e626e;
+  --dg-rule: #cfdddd;
+  --dg-rule-strong: #8ea6b0;
+  --dg-accent: #8d4300;
+  --dg-accent-tint: rgba(141, 67, 0, 0.08);
+  --dg-link: #245c86;
+  --dg-link-tint: rgba(36, 92, 134, 0.08);
+  --dg-dots: rgba(38, 59, 69, 0.11);
+  --dg-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --body: "Source Sans 3", Arial, sans-serif;
   --site-width: 980px;
@@ -57,6 +70,18 @@
   --soft: #243746;
   --sky: #294d60;
   --focus: #f5cd8c;
+  --dg-paper: #15212b;
+  --dg-surface: #1c2c39;
+  --dg-zone: #182733;
+  --dg-ink: #e7eef0;
+  --dg-muted: #b1c2cc;
+  --dg-rule: #3b505e;
+  --dg-rule-strong: #698294;
+  --dg-accent: #f5cd8c;
+  --dg-accent-tint: rgba(245, 205, 140, 0.11);
+  --dg-link: #9acdec;
+  --dg-link-tint: rgba(154, 205, 236, 0.11);
+  --dg-dots: rgba(231, 238, 240, 0.11);
 }
 
 * {
@@ -1093,6 +1118,287 @@ figcaption span {
   background: var(--soft);
   border-radius: 3px;
   padding-inline: 4px;
+}
+.post-prose .concept-diagram {
+  margin-block: 28px 36px;
+  background: var(--dg-paper);
+  border-block: 1px solid var(--dg-rule);
+}
+.diagram-header {
+  padding: 14px 4px 10px;
+  border-bottom: 1px solid var(--dg-rule);
+}
+.diagram-eyebrow {
+  margin: 0;
+  color: var(--dg-muted);
+  font: 600 11px/1.4 var(--dg-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.diagram-heading {
+  margin: 4px 0 0;
+  color: var(--dg-ink);
+  font: 400 20px/1.3 var(--display);
+  letter-spacing: -0.01em;
+}
+.diagram-canvas {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.diagram-canvas svg {
+  display: block;
+  width: 100%;
+  min-width: 660px;
+  height: auto;
+  font-family: var(--body);
+  fill: var(--dg-ink);
+}
+.concept-diagram figcaption {
+  padding: 12px 4px 14px;
+  border-top: 1px solid var(--dg-rule);
+  color: var(--dg-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: start;
+  hyphens: none;
+}
+.concept-diagram figcaption strong {
+  color: var(--dg-ink);
+}
+.dg-bg,
+.dg-mask {
+  fill: var(--dg-paper);
+  stroke: none;
+}
+.dg-dot {
+  fill: var(--dg-dots);
+}
+.dg-zone {
+  fill: var(--dg-zone);
+  stroke: var(--dg-rule);
+  stroke-width: 1;
+}
+.dg-zone-dashed {
+  fill: var(--dg-zone);
+  stroke: var(--dg-rule-strong);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+.dg-node {
+  fill: var(--dg-surface);
+  stroke: var(--dg-ink);
+  stroke-width: 1;
+}
+.dg-node-muted {
+  fill: var(--dg-paper);
+  stroke: var(--dg-rule-strong);
+  stroke-width: 1;
+}
+.dg-focal {
+  fill: var(--dg-accent-tint);
+  stroke: var(--dg-accent);
+  stroke-width: 1.4;
+}
+.dg-link-box {
+  fill: var(--dg-link-tint);
+  stroke: var(--dg-link);
+  stroke-width: 1.2;
+}
+.dg-ghost {
+  fill: var(--dg-paper);
+  stroke: var(--dg-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.dg-hub {
+  fill: var(--dg-ink);
+  stroke: var(--dg-ink);
+  stroke-width: 1;
+}
+.dg-chip {
+  fill: none;
+  stroke: var(--dg-rule-strong);
+  stroke-width: 0.8;
+}
+.dg-chip-focal {
+  fill: none;
+  stroke: var(--dg-accent);
+  stroke-width: 0.8;
+}
+.dg-chip-link {
+  fill: none;
+  stroke: var(--dg-link);
+  stroke-width: 0.8;
+}
+.dg-rule {
+  fill: none;
+  stroke: var(--dg-rule);
+  stroke-width: 1;
+}
+.dg-line {
+  fill: none;
+  stroke: var(--dg-muted);
+  stroke-width: 1.2;
+}
+.dg-line-accent {
+  fill: none;
+  stroke: var(--dg-accent);
+  stroke-width: 1.4;
+}
+.dg-line-link {
+  fill: none;
+  stroke: var(--dg-link);
+  stroke-width: 1.2;
+}
+.dg-line-dashed,
+.dg-leader,
+.spoke {
+  fill: none;
+  stroke: var(--dg-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.dg-lifeline {
+  fill: none;
+  stroke: var(--dg-rule-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.dg-act {
+  fill: var(--dg-zone);
+  stroke: var(--dg-muted);
+  stroke-width: 0.8;
+}
+.dg-arrow {
+  fill: var(--dg-muted);
+}
+.dg-arrow-accent {
+  fill: var(--dg-accent);
+}
+.dg-arrow-link {
+  fill: var(--dg-link);
+}
+.dg-icon,
+.dg-icon-focal {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dg-icon {
+  stroke: var(--dg-ink);
+}
+.dg-icon-focal {
+  stroke: var(--dg-accent);
+}
+.dg-name,
+.dg-name-focal,
+.dg-hub-name {
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 600;
+}
+.dg-name {
+  fill: var(--dg-ink);
+}
+.dg-name-focal {
+  fill: var(--dg-accent);
+}
+.dg-hub-name {
+  fill: var(--dg-paper);
+  font-size: 13px;
+}
+.dg-sub,
+.dg-sub-focal,
+.dg-hub-sub {
+  font-family: var(--dg-mono);
+  font-size: 9.5px;
+  font-weight: 400;
+}
+.dg-sub {
+  fill: var(--dg-muted);
+}
+.dg-sub-focal {
+  fill: var(--dg-accent);
+  font-weight: 500;
+}
+.dg-hub-sub {
+  fill: var(--dg-paper);
+  opacity: 0.88;
+}
+.dg-tag,
+.dg-tag-focal,
+.dg-tag-link {
+  font-family: var(--dg-mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.dg-tag {
+  fill: var(--dg-muted);
+}
+.dg-tag-focal {
+  fill: var(--dg-accent);
+}
+.dg-tag-link {
+  fill: var(--dg-link);
+}
+.dg-edge,
+.dg-edge-focal,
+.dg-edge-link {
+  font-family: var(--dg-mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.dg-edge {
+  fill: var(--dg-muted);
+}
+.dg-edge-focal {
+  fill: var(--dg-accent);
+}
+.dg-edge-link {
+  fill: var(--dg-link);
+}
+.dg-callout {
+  fill: var(--dg-muted);
+  font-family: var(--display);
+  font-size: 12.5px;
+  font-style: italic;
+  font-weight: 400;
+}
+.dg-legend {
+  fill: var(--dg-muted);
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 400;
+}
+.article-example {
+  margin-block: 24px;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
+.article-example summary {
+  color: var(--link);
+  font-weight: 600;
+  padding-block: 8px;
+  cursor: pointer;
+}
+.article-example > p {
+  margin-block: 16px;
+}
+@media print {
+  .diagram-canvas {
+    overflow-x: visible;
+  }
+  .diagram-canvas svg {
+    min-width: 0;
+  }
+  .concept-diagram {
+    break-inside: avoid;
+  }
 }
 .post-page .continue-reading {
   margin-top: 40px;

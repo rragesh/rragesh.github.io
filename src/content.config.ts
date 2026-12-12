@@ -35,7 +35,7 @@ const writing = defineCollection({
     seoTitle: text,
     description: text,
     summary: text,
-    group: z.enum(["shipping-and-fleets", "containers-and-linux", "role-and-career"]),
+    group: z.enum(["container-fundamentals", "shipping-and-fleets", "containers-and-linux", "role-and-career"]),
     author: z.literal("Ragesh Ramachandran"),
     order: z.number().int().positive(),
     mediumSources: z.array(z.url()).default([]),

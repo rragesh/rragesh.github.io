@@ -5,7 +5,7 @@ description: 'What breaks as a robot fleet grows through 1, 10, 100, and 1,000 u
 summary: Failure modes, readiness signals, and what to invest in next at each fleet stage.
 group: shipping-and-fleets
 author: Ragesh Ramachandran
-order: 2
+order: 4
 mediumSources:
 - https://rragesh.medium.com/scaling-robots-from-zero-what-breaks-at-1-10-100-and-1-000-2139a13a9507
 ---
@@ -49,6 +49,61 @@ Take logging into a robot over SSH to fix something by hand. With 1 robot, it's 
 | **100 → 1,000+** *(Fleet operations and unit economics)* | Support headcount scales linearly with robots; 1-in-1,000 edge cases (worn SSDs, expired certs, clock drift) happen daily; cloud bills eat margin; old OS/ROS versions age out. | Adding 100 more robots doesn't require proportional hiring, releases are routine, infra cost per robot stays predictable, and fixed bugs stay fixed. | Continuous fleet-wide failure learning, automated ticket triage, multi-year OS/BSP migration tooling, and formal compliance evidence. |
 
 For the hands-on mechanics of packaging, health checks, and rolling back a ROS 2 release, see [Deploying ROS in Production: From CI to Rollback](/writing/ros-production-deployment/). Below is what each stage feels like on the ground.
+
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 01 · Scaling stages</p>
+    <p class="diagram-heading">Every 10× jump replaces the bottleneck you just solved</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 252" role="img" aria-labelledby="sf1-stage-bottlenecks-title sf1-stage-bottlenecks-desc">
+      <title id="sf1-stage-bottlenecks-title">Four robot fleet scaling transitions from 0 to 1,000+ units</title>
+      <desc id="sf1-stage-bottlenecks-desc">Four ordered scaling transitions: 0 to 1 solves repeatable rebuilds, 1 to 10 eliminates site drift, focal 10 to 100 makes OTA releases safe, and 100 to 1,000+ focuses on unit economics and automation.</desc>
+      <defs>
+        <pattern id="sf1-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+      </defs>
+      <rect width="660" height="252" class="dg-bg"/>
+      <rect width="660" height="252" fill="url(#sf1-dots)" opacity="0.55"/>
+      <rect x="36" y="72" width="148" height="32" class="dg-zone"/>
+      <rect x="184" y="72" width="148" height="32" class="dg-zone"/>
+      <rect x="332" y="72" width="148" height="32" class="dg-focal"/>
+      <rect x="480" y="72" width="148" height="32" class="dg-zone"/>
+      <g text-anchor="middle">
+        <text x="110" y="36" class="dg-tag">01</text><line x1="110" y1="44" x2="110" y2="64" class="dg-line"/>
+        <text x="258" y="36" class="dg-tag">02</text><line x1="258" y1="44" x2="258" y2="64" class="dg-line"/>
+        <text x="406" y="36" class="dg-tag-focal">03</text><line x1="406" y1="44" x2="406" y2="64" class="dg-line-accent"/>
+        <text x="554" y="36" class="dg-tag">04</text><line x1="554" y1="44" x2="554" y2="64" class="dg-line"/>
+      </g>
+      <circle cx="110" cy="88" r="22" class="dg-mask"/><circle cx="110" cy="88" r="22" class="dg-node"/>
+      <circle cx="258" cy="88" r="22" class="dg-mask"/><circle cx="258" cy="88" r="22" class="dg-node"/>
+      <circle cx="406" cy="88" r="22" class="dg-mask"/><circle cx="406" cy="88" r="22" class="dg-focal"/>
+      <circle cx="554" cy="88" r="22" class="dg-mask"/><circle cx="554" cy="88" r="22" class="dg-node"/>
+      <g text-anchor="middle">
+        <text x="110" y="92" class="dg-tag">0→1</text>
+        <text x="258" y="92" class="dg-tag">1→10</text>
+        <text x="406" y="92" class="dg-tag-focal">10→100</text>
+        <text x="554" y="92" class="dg-tag">100→1K</text>
+        <text x="110" y="138" class="dg-name">Prototype</text>
+        <text x="110" y="156" class="dg-sub">everything in Git</text>
+        <text x="110" y="172" class="dg-sub">clean disk rebuild</text>
+        <text x="258" y="138" class="dg-name">First sites</text>
+        <text x="258" y="156" class="dg-sub">Ansible setup</text>
+        <text x="258" y="172" class="dg-sub">outbound VPN</text>
+        <text x="406" y="138" class="dg-name-focal">Safe OTA</text>
+        <text x="406" y="156" class="dg-sub-focal">canary rings</text>
+        <text x="406" y="172" class="dg-sub-focal">auto rollback</text>
+        <text x="554" y="138" class="dg-name">Unit economics</text>
+        <text x="554" y="156" class="dg-sub">zero-touch factory</text>
+        <text x="554" y="172" class="dg-sub">robots / engineer</text>
+      </g>
+      <line x1="20" y1="208" x2="640" y2="208" class="dg-rule"/>
+      <circle cx="28" cy="226" r="6" class="dg-focal"/>
+      <text x="42" y="230" class="dg-legend">Focal: where R&amp;D teams shift into release operations</text>
+      <text x="640" y="230" text-anchor="end" class="dg-callout">Habits from stage N break stage N+1.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Heuristic milestones, not rigid counts.</strong> Regulated industrial hardware hits these walls earlier; simple indoor units hit them later.</figcaption>
+</figure>
 
 ---
 
@@ -103,6 +158,60 @@ This is the pilot stage. Every factory we walked into at Fraunhofer IPA had diff
 6. **Write a site bring-up checklist and a field fix log.** Four lines per field bug (symptom, root cause, fix, and how to spot it next time) in a shared repo beats tribal memory every time.
 
 **What to measure:** days to bring a new site live, and percentage of robots on the current release.
+
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 02 · Customer site connectivity</p>
+    <p class="diagram-heading">Robots dial outbound; customer firewalls keep inbound ports closed</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 272" role="img" aria-labelledby="sf2-outbound-site-title sf2-outbound-site-desc">
+      <title id="sf2-outbound-site-title">Outbound VPN and artifact pull across a customer factory firewall</title>
+      <desc id="sf2-outbound-site-desc">Robots inside a customer factory initiate outbound WireGuard or Tailscale connections and pull versioned artifacts, while inbound connections are blocked at the customer firewall.</desc>
+      <defs>
+        <pattern id="sf2-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+        <marker id="sf2-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-arrow-accent"/></marker>
+        <marker id="sf2-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-arrow-link"/></marker>
+      </defs>
+      <rect width="660" height="272" class="dg-bg"/>
+      <rect width="660" height="272" fill="url(#sf2-dots)" opacity="0.55"/>
+      <rect x="20" y="20" width="248" height="196" rx="8" class="dg-zone"/>
+      <rect x="32" y="24" width="136" height="12" rx="2" class="dg-mask"/>
+      <text x="100" y="33" text-anchor="middle" class="dg-tag">CUSTOMER FACTORY</text>
+      <rect x="392" y="20" width="248" height="196" rx="8" class="dg-zone"/>
+      <rect x="404" y="24" width="128" height="12" rx="2" class="dg-mask"/>
+      <text x="468" y="33" text-anchor="middle" class="dg-tag-focal">FLEET BACKEND</text>
+      <line x1="328" y1="28" x2="328" y2="212" class="dg-line-dashed"/>
+      <line x1="244" y1="80" x2="416" y2="80" class="dg-line-accent" marker-end="url(#sf2-arrow-accent)"/>
+      <line x1="244" y1="164" x2="416" y2="164" class="dg-line-link" marker-end="url(#sf2-arrow-link)"/>
+      <rect x="282" y="58" width="92" height="14" rx="2" class="dg-mask"/>
+      <text x="328" y="68" text-anchor="middle" class="dg-edge-focal">OUTBOUND VPN</text>
+      <rect x="282" y="142" width="92" height="14" rx="2" class="dg-mask"/>
+      <text x="328" y="152" text-anchor="middle" class="dg-edge-link">HTTPS PULL/PUSH</text>
+      <rect x="40" y="52" width="204" height="56" rx="6" class="dg-mask"/>
+      <rect x="40" y="52" width="204" height="56" rx="6" class="dg-focal"/>
+      <text x="142" y="76" text-anchor="middle" class="dg-name-focal">amr-siteA-z1-04</text>
+      <text x="142" y="94" text-anchor="middle" class="dg-sub-focal">per-robot WireGuard key</text>
+      <rect x="40" y="136" width="204" height="56" rx="6" class="dg-mask"/>
+      <rect x="40" y="136" width="204" height="56" rx="6" class="dg-node"/>
+      <text x="142" y="160" text-anchor="middle" class="dg-name">Log &amp; OTA agent</text>
+      <text x="142" y="178" text-anchor="middle" class="dg-sub">rotates disk · pulls sha256</text>
+      <rect x="416" y="52" width="204" height="56" rx="6" class="dg-mask"/>
+      <rect x="416" y="52" width="204" height="56" rx="6" class="dg-node"/>
+      <text x="518" y="76" text-anchor="middle" class="dg-name">VPN relay &amp; Ansible</text>
+      <text x="518" y="94" text-anchor="middle" class="dg-sub">audited ops access</text>
+      <rect x="416" y="136" width="204" height="56" rx="6" class="dg-mask"/>
+      <rect x="416" y="136" width="204" height="56" rx="6" class="dg-link-box"/>
+      <text x="518" y="160" text-anchor="middle" class="dg-name">Registry &amp; telemetry</text>
+      <text x="518" y="178" text-anchor="middle" class="dg-sub">releases + run summaries</text>
+      <line x1="20" y1="232" x2="640" y2="232" class="dg-rule"/>
+      <line x1="20" y1="248" x2="44" y2="248" class="dg-line-accent" marker-end="url(#sf2-arrow-accent)"/>
+      <text x="52" y="252" class="dg-legend">Focal: outbound-only tunnel</text>
+      <text x="640" y="252" text-anchor="end" class="dg-callout">Passes enterprise IT security reviews cleanly.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Zero inbound firewall requests.</strong> Every connection originates from the robot using unique per-device credentials and a structured host ID.</figcaption>
+</figure>
 
 ---
 
@@ -160,6 +269,52 @@ At NODE Robotics, I led delivery infrastructure supporting **more than 1,500 pro
 6. **Visible delivery KPIs and multi-year EOL planning.** Putting DORA metrics and rollout health on a shared team dashboard turned release quality from opinions into facts. Track Ubuntu, ROS, and component end-of-life dates years ahead with an owner and budget.
 
 **What to measure:** robots supported per operations/support person, infrastructure cost per robot per month, fleet availability, and repeat-incident rate.
+
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 03 · 1,000+ robot economics</p>
+    <p class="diagram-heading">Stream lightweight health continuously; pull heavy bags on trigger</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 256" role="img" aria-labelledby="sf3-tiered-telemetry-title sf3-tiered-telemetry-desc">
+      <title id="sf3-tiered-telemetry-title">Two-lane fleet telemetry architecture for unit economics</title>
+      <desc id="sf3-tiered-telemetry-desc">Robots continuously stream small heartbeats, software versions, and fault codes to the central inventory, while large MCAP sensor recordings stay in a local ring buffer and upload only on fault trigger or operator request.</desc>
+      <defs>
+        <pattern id="sf3-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+        <marker id="sf3-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-arrow"/></marker>
+        <marker id="sf3-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-arrow-accent"/></marker>
+      </defs>
+      <rect width="660" height="256" class="dg-bg"/>
+      <rect width="660" height="256" fill="url(#sf3-dots)" opacity="0.55"/>
+      <path d="M 192,92 H 236 Q 244,92 244,84 V 68 Q 244,60 252,60 H 388" class="dg-line-accent" marker-end="url(#sf3-arrow-accent)"/>
+      <path d="M 192,132 H 236 Q 244,132 244,140 V 156 Q 244,164 252,164 H 388" class="dg-line-dashed" marker-end="url(#sf3-arrow)"/>
+      <rect x="268" y="38" width="96" height="14" rx="2" class="dg-mask"/>
+      <text x="316" y="48" text-anchor="middle" class="dg-edge-focal">ALWAYS · KB/MIN</text>
+      <rect x="264" y="172" width="104" height="14" rx="2" class="dg-mask"/>
+      <text x="316" y="182" text-anchor="middle" class="dg-edge">ON TRIGGER · GB</text>
+      <rect x="20" y="72" width="172" height="80" rx="6" class="dg-mask"/>
+      <rect x="20" y="72" width="172" height="80" rx="6" class="dg-node"/>
+      <text x="106" y="100" text-anchor="middle" class="dg-name">1,500+ Robot Fleet</text>
+      <text x="106" y="118" text-anchor="middle" class="dg-sub">local ring buffer</text>
+      <text x="106" y="136" text-anchor="middle" class="dg-sub">+ edge health agent</text>
+      <rect x="388" y="32" width="252" height="56" rx="6" class="dg-mask"/>
+      <rect x="388" y="32" width="252" height="56" rx="6" class="dg-focal"/>
+      <text x="514" y="56" text-anchor="middle" class="dg-name-focal">Fleet inventory &amp; metrics</text>
+      <text x="514" y="74" text-anchor="middle" class="dg-sub-focal">version · HW rev · CPU/RAM · faults</text>
+      <rect x="388" y="136" width="252" height="56" rx="6" class="dg-mask"/>
+      <rect x="388" y="136" width="252" height="56" rx="6" class="dg-ghost"/>
+      <text x="514" y="160" text-anchor="middle" class="dg-name">Targeted MCAP bag store</text>
+      <text x="514" y="178" text-anchor="middle" class="dg-sub">fault window + retention policy</text>
+      <line x1="20" y1="216" x2="640" y2="216" class="dg-rule"/>
+      <line x1="20" y1="234" x2="44" y2="234" class="dg-line-accent" marker-end="url(#sf3-arrow-accent)"/>
+      <text x="52" y="238" class="dg-legend">Focal: low-cost fleet visibility</text>
+      <line x1="252" y1="234" x2="276" y2="234" class="dg-line-dashed" marker-end="url(#sf3-arrow)"/>
+      <text x="284" y="238" class="dg-legend">Event-driven upload</text>
+      <text x="640" y="238" text-anchor="end" class="dg-callout">Protects gross margin at scale.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Visibility without runaway cloud bills.</strong> Every robot stays queryable in seconds while multi-gigabyte camera and LiDAR captures move only when needed.</figcaption>
+</figure>
 
 ---
 
