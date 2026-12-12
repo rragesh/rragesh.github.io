@@ -314,6 +314,7 @@ Once that single-robot loop works without drama, scaling it out is mostly discip
 If you're still deploying over SSH from a README, don't try to build a full fleet platform this month. Start by putting your ROS workspace into a multi-stage Dockerfile, stamping the Git SHA into the logs, and running one rollback drill with a teammate who didn't write the script.
 
 - Starting with your first one or two prototypes? Read [Why Your Robotics Startup Needs CI/CD From Day One](/writing/robotics-startup-ci-cd/).
+- New to container images and runtimes? Start with [Linux containers without Docker](/writing/linux-containers-from-scratch/), then see [how Kubernetes works](/writing/kubernetes-from-scratch/) when you need to run replaceable copies across machines.
 - Planning what changes past the pilot? See [Scaling Robot Fleets: What Breaks at 1, 10, 100, and 1,000](/writing/scaling-robot-fleets/).
 - Deploying on NVIDIA hardware? Check [Docker on NVIDIA Jetson Orin: What Is NVIDIA L4T Base?](/writing/jetson-orin-docker-base-image/).
 

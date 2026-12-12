@@ -150,7 +150,7 @@
     "key": "writing",
     "file": "writing/index.html",
     "title": "Robotics DevOps Writing & Guides | Ragesh Ramachandran",
-    "description": "Read Ragesh Ramachandran’s practical guides on ROS 2 production deployment, scaling robot fleets, Jetson Orin containers, Linux stacks, and Robotics DevOps.",
+    "description": "Read Ragesh Ramachandran’s illustrated guides to Linux containers and Kubernetes, plus field notes on ROS 2 deployments, Jetson Orin, and scaling robot fleets.",
     "bodyClass": "content-page writing-page",
     "image": "img/optimized/ragesh-roscon-2023-social.jpg",
     "imageAlt": "Ragesh Ramachandran speaking at ROSCon India 2023",

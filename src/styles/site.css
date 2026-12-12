@@ -1094,6 +1094,105 @@ figcaption span {
   border-radius: 3px;
   padding-inline: 4px;
 }
+.post-prose .concept-diagram {
+  margin-block: 24px 32px;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+}
+.diagram-canvas {
+  overflow-x: auto;
+}
+.diagram-canvas svg {
+  display: block;
+  width: 100%;
+  min-width: 320px;
+  max-width: 520px;
+  height: auto;
+  margin-inline: auto;
+  font: 600 14px var(--body);
+  fill: var(--ink);
+}
+.concept-diagram figcaption {
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.concept-diagram figcaption strong {
+  color: var(--ink);
+}
+.diagram-panel,
+.diagram-node,
+.diagram-focus,
+.diagram-ghost {
+  stroke-width: 1;
+}
+.diagram-panel {
+  fill: var(--soft);
+  stroke: var(--line);
+}
+.diagram-node {
+  fill: var(--paper);
+  stroke: var(--muted);
+}
+.diagram-focus {
+  fill: var(--soft);
+  stroke: var(--link);
+  stroke-width: 1.5;
+}
+.diagram-ghost {
+  fill: var(--paper);
+  stroke: var(--muted);
+  stroke-dasharray: 4 3;
+}
+.diagram-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.25;
+}
+.diagram-arrowhead {
+  fill: var(--muted);
+}
+.diagram-note,
+.diagram-mono,
+.diagram-tag {
+  fill: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.diagram-mono {
+  font-family: ui-monospace, monospace;
+}
+.diagram-tag {
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+.article-example {
+  margin-block: 24px;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
+.article-example summary {
+  color: var(--link);
+  font-weight: 600;
+  padding-block: 8px;
+  cursor: pointer;
+}
+.article-example > p {
+  margin-block: 16px;
+}
+@media print {
+  .diagram-canvas {
+    overflow-x: visible;
+  }
+  .diagram-canvas svg {
+    min-width: 0;
+  }
+  .concept-diagram {
+    break-inside: avoid;
+  }
+}
 .post-page .continue-reading {
   margin-top: 40px;
 }
