@@ -5,7 +5,7 @@ description: Choose the right Docker base image for NVIDIA Jetson Orin across Je
 summary: Base-image choices across JetPack 5, 6, and 7, verified NGC tags, and a GPU smoke test.
 group: containers-and-linux
 author: Ragesh Ramachandran
-order: 4
+order: 6
 mediumSources:
 - https://rragesh.medium.com/docker-on-nvidia-jetson-orin-the-right-docker-base-image-for-reliable-robots-2220fe5d6bc2
 - https://rragesh.medium.com/what-is-nvidia-l4t-base-and-why-matters-for-robotics-on-jetson-28017b1a181a
@@ -37,6 +37,46 @@ When you flash a Jetson Orin with a given JetPack release, you lock in an ABI co
 - CUDA calls that fail at initialization with cryptic driver errors;
 - TensorRT engines that build in CI and crash on the robot;
 - CSI or GStreamer camera pipelines that stream cleanly on the host and deliver zero frames inside Docker.
+
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 01 · ABI boundary</p>
+    <p class="diagram-heading">Why Jetson containers depend on the host’s L4T kernel and runtime</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 284" role="img" aria-labelledby="jo1-abi-contract-title jo1-abi-contract-desc">
+      <title id="jo1-abi-contract-title">NVIDIA Jetson Orin container and host L4T ABI boundary</title>
+      <desc id="jo1-abi-contract-desc">Inside the container sit ROS 2 nodes over matching user-space CUDA, TensorRT, and GStreamer libraries; focal NVIDIA Container Runtime bridges Tegra device nodes and Argus sockets to the host L4T kernel and drivers.</desc>
+      <defs>
+        <pattern id="jo1-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+      </defs>
+      <rect width="660" height="284" class="dg-bg"/>
+      <rect width="660" height="284" fill="url(#jo1-dots)" opacity="0.55"/>
+      <rect x="20" y="20" width="620" height="108" rx="8" class="dg-zone"/>
+      <rect x="32" y="24" width="160" height="12" rx="2" class="dg-mask"/>
+      <text x="112" y="33" text-anchor="middle" class="dg-tag">CONTAINER USER SPACE</text>
+      <rect x="40" y="44" width="580" height="32" rx="4" class="dg-mask"/>
+      <rect x="40" y="44" width="580" height="32" rx="4" class="dg-node"/>
+      <text x="330" y="64" text-anchor="middle" class="dg-name">ROS 2 perception, planning &amp; camera nodes</text>
+      <rect x="40" y="84" width="580" height="32" rx="4" class="dg-mask"/>
+      <rect x="40" y="84" width="580" height="32" rx="4" class="dg-node"/>
+      <text x="330" y="104" text-anchor="middle" class="dg-sub">Image userland: CUDA · cuDNN · TensorRT · GStreamer / VPI</text>
+      <rect x="20" y="140" width="620" height="44" rx="6" class="dg-mask"/>
+      <rect x="20" y="140" width="620" height="44" rx="6" class="dg-focal"/>
+      <text x="330" y="160" text-anchor="middle" class="dg-name-focal">NVIDIA Container Runtime (--runtime=nvidia) · ABI contract</text>
+      <text x="330" y="176" text-anchor="middle" class="dg-sub-focal">mounts /dev/nvhost-* · /dev/nvmap · /tmp/argus_socket</text>
+      <rect x="20" y="196" width="620" height="44" rx="6" class="dg-mask"/>
+      <rect x="20" y="196" width="620" height="44" rx="6" class="dg-node-muted"/>
+      <text x="330" y="216" text-anchor="middle" class="dg-name">Host Jetson Linux (L4T) · flashed with JetPack</text>
+      <text x="330" y="232" text-anchor="middle" class="dg-sub">kernel · device tree · GPU, DLA, ISP &amp; NVENC/NVDEC drivers</text>
+      <line x1="20" y1="254" x2="640" y2="254" class="dg-rule"/>
+      <rect x="20" y="264" width="14" height="10" rx="2" class="dg-focal"/>
+      <text x="40" y="273" class="dg-legend">Focal: kernel-to-userland boundary</text>
+      <text x="640" y="273" text-anchor="end" class="dg-callout">Container libraries must match the flashed JetPack line.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Shared kernel means shared driver expectations.</strong> Just like in <a href="/writing/linux-containers-from-scratch/">Part 1 of the container series</a>, shipping a container never replaces the Tegra kernel drivers underneath.</figcaption>
+</figure>
 
 ---
 
@@ -81,6 +121,53 @@ Map that output to your platform line (dates & versions verified December 2026):
 
 Write down your carrier board and camera type too (USB V4L2 vs. MIPI CSI / GMSL via `nvarguscamerasrc`). Two "Orin NX" robots on different carrier boards do not run the same device tree.
 
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 02 · Platform generations</p>
+    <p class="diagram-heading">How L4T release lines lock Ubuntu, CUDA, and ROS 2 together</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 264" role="img" aria-labelledby="jo2-jetpack-lines-title jo2-jetpack-lines-desc">
+      <title id="jo2-jetpack-lines-title">Jetson Orin JetPack 5, 6, and 7 platform pairings</title>
+      <desc id="jo2-jetpack-lines-desc">Three platform columns: R35 JetPack 5.1 pairs Ubuntu 20.04; R36 JetPack 6.2 pairs Ubuntu 22.04, CUDA 12.6, TensorRT 10.3, and ROS 2 Humble; focal R39 JetPack 7.2 pairs Ubuntu 24.04, CUDA 13.2, TensorRT 11.4, and ROS 2 Jazzy.</desc>
+      <defs>
+        <pattern id="jo2-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+      </defs>
+      <rect width="660" height="264" class="dg-bg"/>
+      <rect width="660" height="264" fill="url(#jo2-dots)" opacity="0.55"/>
+      <rect x="20" y="20" width="192" height="188" rx="8" class="dg-zone"/>
+      <text x="116" y="42" text-anchor="middle" class="dg-tag">R35 · JETPACK 5.1</text>
+      <rect x="36" y="56" width="160" height="136" rx="6" class="dg-node-muted"/>
+      <text x="116" y="82" text-anchor="middle" class="dg-name">Ubuntu 20.04</text>
+      <text x="116" y="104" text-anchor="middle" class="dg-sub">Legacy Orin line</text>
+      <text x="116" y="126" text-anchor="middle" class="dg-sub">l4t-jetpack:r35.4.1</text>
+      <text x="116" y="148" text-anchor="middle" class="dg-sub">l4t-tensorrt:r8.5.2</text>
+      <text x="116" y="172" text-anchor="middle" class="dg-sub">Pin digests &amp; migrate</text>
+      <rect x="234" y="20" width="192" height="188" rx="8" class="dg-zone"/>
+      <text x="330" y="42" text-anchor="middle" class="dg-tag">R36 · JETPACK 6.2</text>
+      <rect x="250" y="56" width="160" height="136" rx="6" class="dg-node"/>
+      <text x="330" y="82" text-anchor="middle" class="dg-name">Ubuntu 22.04</text>
+      <text x="330" y="104" text-anchor="middle" class="dg-sub">CUDA 12.6 · TRT 10.3</text>
+      <text x="330" y="126" text-anchor="middle" class="dg-sub">ROS 2 Humble (May 27)</text>
+      <text x="330" y="148" text-anchor="middle" class="dg-sub">l4t-cuda / tensorrt</text>
+      <text x="330" y="172" text-anchor="middle" class="dg-sub">(no r36.4 l4t-base!)</text>
+      <rect x="448" y="20" width="192" height="188" rx="8" class="dg-zone"/>
+      <text x="544" y="42" text-anchor="middle" class="dg-tag-focal">R39 · JETPACK 7.2</text>
+      <rect x="464" y="56" width="160" height="136" rx="6" class="dg-focal"/>
+      <text x="544" y="82" text-anchor="middle" class="dg-name-focal">Ubuntu 24.04</text>
+      <text x="544" y="104" text-anchor="middle" class="dg-sub-focal">CUDA 13.2 · TRT 11.4</text>
+      <text x="544" y="126" text-anchor="middle" class="dg-sub-focal">ROS 2 Jazzy (May 29)</text>
+      <text x="544" y="148" text-anchor="middle" class="dg-sub">ARM SBSA multiarch</text>
+      <text x="544" y="172" text-anchor="middle" class="dg-sub">Orin + Thor aligned</text>
+      <line x1="20" y1="224" x2="640" y2="224" class="dg-rule"/>
+      <rect x="20" y="236" width="14" height="10" rx="2" class="dg-focal"/>
+      <text x="40" y="245" class="dg-legend">Focal: Ubuntu 24.04 + ROS 2 Jazzy long-term target</text>
+      <text x="640" y="245" text-anchor="end" class="dg-callout">Check /etc/nv_tegra_release first.</text>
+    </svg>
+  </div>
+  <figcaption><strong>The BSP sets your OS clock.</strong> Check your robot's flashed <code>R35</code>, <code>R36</code>, or <code>R39</code> release before choosing either a container tag or a ROS 2 distribution.</figcaption>
+</figure>
+
 ---
 
 ## Decision table: which Docker base image to pick on Jetson Orin
@@ -100,6 +187,56 @@ Our rule in production is simple:
 
 > **Start from NVIDIA's matching image → add ROS 2 and your app in a multi-stage build → pin the digest in your own registry.**  
 > **Never start from a generic `aarch64` Ubuntu image and try to reinvent JetPack inside a Dockerfile.**
+
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 03 · Base-image selector</p>
+    <p class="diagram-heading">Pick the lightest image that covers your node’s hardware path</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 276" role="img" aria-labelledby="jo3-base-selector-title jo3-base-selector-desc">
+      <title id="jo3-base-selector-title">Choosing a Docker base image on Jetson Orin by hardware workload</title>
+      <desc id="jo3-base-selector-desc">Routing from workload needs: CPU-only ROS nodes use slim ros-core; focal GPU compute and perception nodes use component l4t-cuda or l4t-tensorrt runtime images; CSI camera and multi-stream video pipelines use l4t-jetpack or deepstream.</desc>
+      <defs>
+        <pattern id="jo3-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+        <marker id="jo3-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-arrow"/></marker>
+        <marker id="jo3-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-arrow-accent"/></marker>
+      </defs>
+      <rect width="660" height="276" class="dg-bg"/>
+      <rect width="660" height="276" fill="url(#jo3-dots)" opacity="0.55"/>
+      <path d="M 196,104 H 236 Q 244,104 244,96 V 60 Q 244,52 252,52 H 356" class="dg-line" marker-end="url(#jo3-arrow)"/>
+      <line x1="196" y1="120" x2="356" y2="120" class="dg-line-accent" marker-end="url(#jo3-arrow-accent)"/>
+      <path d="M 196,136 H 236 Q 244,136 244,144 V 180 Q 244,188 252,188 H 356" class="dg-line" marker-end="url(#jo3-arrow)"/>
+      <rect x="260" y="30" width="76" height="14" rx="2" class="dg-mask"/>
+      <text x="298" y="40" text-anchor="middle" class="dg-edge">NO GPU / ISP</text>
+      <rect x="256" y="98" width="84" height="14" rx="2" class="dg-mask"/>
+      <text x="298" y="108" text-anchor="middle" class="dg-edge-focal">CUDA / ONNX</text>
+      <rect x="256" y="196" width="84" height="14" rx="2" class="dg-mask"/>
+      <text x="298" y="206" text-anchor="middle" class="dg-edge">CSI / CODECS</text>
+      <rect x="20" y="88" width="176" height="64" rx="6" class="dg-mask"/>
+      <rect x="20" y="88" width="176" height="64" rx="6" class="dg-node"/>
+      <text x="108" y="114" text-anchor="middle" class="dg-name">Robot container</text>
+      <text x="108" y="132" text-anchor="middle" class="dg-sub">what hardware it uses</text>
+      <rect x="356" y="28" width="284" height="48" rx="6" class="dg-mask"/>
+      <rect x="356" y="28" width="284" height="48" rx="6" class="dg-node"/>
+      <text x="498" y="49" text-anchor="middle" class="dg-name">ros:humble/jazzy-ros-core</text>
+      <text x="498" y="65" text-anchor="middle" class="dg-sub">smallest pull for CAN, serial &amp; state</text>
+      <rect x="356" y="96" width="284" height="48" rx="6" class="dg-mask"/>
+      <rect x="356" y="96" width="284" height="48" rx="6" class="dg-focal"/>
+      <text x="498" y="117" text-anchor="middle" class="dg-name-focal">l4t-cuda / l4t-tensorrt runtime</text>
+      <text x="498" y="133" text-anchor="middle" class="dg-sub-focal">multi-stage from l4t-jetpack builder</text>
+      <rect x="356" y="164" width="284" height="48" rx="6" class="dg-mask"/>
+      <rect x="356" y="164" width="284" height="48" rx="6" class="dg-node"/>
+      <text x="498" y="185" text-anchor="middle" class="dg-name">deepstream / l4t-jetpack</text>
+      <text x="498" y="201" text-anchor="middle" class="dg-sub">pre-wired GStreamer, NVDEC &amp; Triton</text>
+      <line x1="20" y1="234" x2="640" y2="234" class="dg-rule"/>
+      <rect x="20" y="246" width="14" height="10" rx="2" class="dg-focal"/>
+      <text x="40" y="255" class="dg-legend">Focal: production sweet spot for GPU perception</text>
+      <text x="640" y="255" text-anchor="end" class="dg-callout">Smaller runtime images pull faster over LTE.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Right-size each service.</strong> Don't ship a multi-gigabyte SDK image to run a 20 MB CAN bridge, and don't starve a TensorRT node of its matching L4T runtime.</figcaption>
+</figure>
 
 ---
 

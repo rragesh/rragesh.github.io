@@ -5,7 +5,7 @@ description: A neutral 2026 map of the production Linux stack for robotics and p
 summary: A neutral map from board support and OS choices to OTA recovery, fleet tooling, and EU rules.
 group: containers-and-linux
 author: Ragesh Ramachandran
-order: 5
+order: 7
 mediumSources:
 - https://rragesh.medium.com/the-production-linux-stack-for-robotics-and-physical-ai-74f5457dd438
 ---
@@ -64,6 +64,51 @@ Many comparisons put products that do different jobs into the same table. Mender
 
 Most products cover two to four of these layers. For each option, write down which layers it handles, which it leaves to you, and which it expects you to do *its* way.
 
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 01 · Reference architecture</p>
+    <p class="diagram-heading">Seven horizontal stack layers—and one compliance pillar across them all</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 344" role="img" aria-labelledby="pl1-stack-layers-title pl1-stack-layers-desc">
+      <title id="pl1-stack-layers-title">Eight-layer production Linux stack for robotics and physical AI</title>
+      <desc id="pl1-stack-layers-desc">Layers 0 through 6 rise from Chip and BSP up to Monitoring and remote access on the left, while focal Layer 7 (Security, SBOMs, CRA, and Machinery Regulation) spans vertically across every layer.</desc>
+      <defs>
+        <pattern id="pl1-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+      </defs>
+      <rect width="660" height="344" class="dg-bg"/>
+      <rect width="660" height="344" fill="url(#pl1-dots)" opacity="0.55"/>
+      <rect x="20" y="24" width="444" height="36" rx="4" class="dg-node"/>
+      <text x="36" y="46" class="dg-tag">L6</text><text x="84" y="46" class="dg-name">Monitoring &amp; remote access</text><text x="448" y="46" text-anchor="end" class="dg-sub">Prometheus · MCAP · VPN</text>
+      <rect x="20" y="64" width="444" height="36" rx="4" class="dg-node"/>
+      <text x="36" y="86" class="dg-tag">L5</text><text x="84" y="86" class="dg-name">Fleet management</text><text x="448" y="86" text-anchor="end" class="dg-sub">cohorts · staged rollouts</text>
+      <rect x="20" y="104" width="444" height="36" rx="4" class="dg-node"/>
+      <text x="36" y="126" class="dg-tag">L4</text><text x="84" y="126" class="dg-name">Update mechanism on robot</text><text x="448" y="126" text-anchor="end" class="dg-sub">A/B · OSTree · rollback</text>
+      <rect x="20" y="144" width="444" height="36" rx="4" class="dg-node"/>
+      <text x="36" y="166" class="dg-tag">L3</text><text x="84" y="166" class="dg-name">Application packaging</text><text x="448" y="166" text-anchor="end" class="dg-sub">OCI containers · .deb · snaps</text>
+      <rect x="20" y="184" width="444" height="36" rx="4" class="dg-node"/>
+      <text x="36" y="206" class="dg-tag">L2</text><text x="84" y="206" class="dg-name">OS image build</text><text x="448" y="206" text-anchor="end" class="dg-sub">Yocto · mkosi · bootc</text>
+      <rect x="20" y="224" width="444" height="36" rx="4" class="dg-node"/>
+      <text x="36" y="246" class="dg-tag">L1</text><text x="84" y="246" class="dg-name">Operating system</text><text x="448" y="246" text-anchor="end" class="dg-sub">Ubuntu · immutable · custom</text>
+      <rect x="20" y="264" width="444" height="36" rx="4" class="dg-node-muted"/>
+      <text x="36" y="286" class="dg-tag">L0</text><text x="84" y="286" class="dg-name">Chip &amp; board support (BSP)</text><text x="448" y="286" text-anchor="end" class="dg-sub">Jetson · NXP · Qualcomm · x86</text>
+      <rect x="480" y="24" width="160" height="276" rx="6" class="dg-focal"/>
+      <text x="560" y="56" text-anchor="middle" class="dg-tag-focal">LAYER 7 · ACROSS ALL</text>
+      <text x="560" y="96" text-anchor="middle" class="dg-name-focal">Security &amp; rules</text>
+      <text x="560" y="124" text-anchor="middle" class="dg-sub-focal">Secure boot &amp; keys</text>
+      <text x="560" y="148" text-anchor="middle" class="dg-sub-focal">Signed OTA &amp; SBOMs</text>
+      <text x="560" y="172" text-anchor="middle" class="dg-sub-focal">EU Machinery Reg</text>
+      <text x="560" y="196" text-anchor="middle" class="dg-sub-focal">Cyber Resilience Act</text>
+      <text x="560" y="220" text-anchor="middle" class="dg-sub-focal">EOL support window</text>
+      <line x1="20" y1="312" x2="640" y2="312" class="dg-rule"/>
+      <rect x="20" y="322" width="14" height="10" rx="2" class="dg-focal"/>
+      <text x="40" y="331" class="dg-legend">Focal: compliance and support span every single layer</text>
+      <text x="640" y="331" text-anchor="end" class="dg-callout">Compare vendors by which layers they actually cover.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Why product comparisons talk past each other.</strong> Mender (L4–L5), Foxglove (L6), and Yocto (L1–L2) sit on different floors of the same building.</figcaption>
+</figure>
+
 ---
 
 ## Layer 0: The hardware decides more than you think
@@ -121,6 +166,53 @@ Check which OS version the BSP locks you to, and for how long. Check that your s
 
 > **On real-time:** `PREEMPT_RT` has been in the standard Linux kernel since version 6.12, and Ubuntu Pro and JetPack 7 ship real-time kernels. Real-time behavior still depends on the whole system (drivers, DDS settings, CPU core isolation), not a box you tick.
 
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 02 · OS trade-off map</p>
+    <p class="diagram-heading">The four operating-system families and what each optimizes for</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 280" role="img" aria-labelledby="pl2-os-families-title pl2-os-families-desc">
+      <title id="pl2-os-families-title">Four operating system families for production robots</title>
+      <desc id="pl2-os-families-desc">Two-by-two grid comparing A Mutable Debian/Ubuntu, B Immutable standard distros, focal C Build your own Yocto/Isar, and D Ready-made embedded OS platforms with cloud OTA.</desc>
+      <defs>
+        <pattern id="pl2-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+      </defs>
+      <rect width="660" height="280" class="dg-bg"/>
+      <rect width="660" height="280" fill="url(#pl2-dots)" opacity="0.55"/>
+      <rect x="20" y="20" width="300" height="96" rx="6" class="dg-mask"/>
+      <rect x="20" y="20" width="300" height="96" rx="6" class="dg-node"/>
+      <text x="36" y="42" class="dg-tag">A · MUTABLE STANDARD LINUX</text>
+      <text x="36" y="64" class="dg-name">Ubuntu / Debian (+ Ubuntu Pro)</text>
+      <text x="36" y="84" class="dg-sub">+ Fastest ROS 2 Tier 1 bring-up</text>
+      <text x="36" y="102" class="dg-sub">− Drifts fast if anyone edits over SSH</text>
+      <rect x="340" y="20" width="300" height="96" rx="6" class="dg-mask"/>
+      <rect x="340" y="20" width="300" height="96" rx="6" class="dg-node"/>
+      <text x="356" y="42" class="dg-tag">B · IMMUTABLE STANDARD LINUX</text>
+      <text x="356" y="64" class="dg-name">Ubuntu Core · bootc · SUSE Micro</text>
+      <text x="356" y="84" class="dg-sub">+ Atomic updates &amp; clean rollback</text>
+      <text x="356" y="102" class="dg-sub">− Verify embedded GPU &amp; sensor BSP first</text>
+      <rect x="20" y="132" width="300" height="96" rx="6" class="dg-mask"/>
+      <rect x="20" y="132" width="300" height="96" rx="6" class="dg-focal"/>
+      <text x="36" y="154" class="dg-tag-focal">C · BUILD YOUR OWN IMAGE</text>
+      <text x="36" y="176" class="dg-name-focal">Yocto / Buildroot / Isar / mkosi</text>
+      <text x="36" y="196" class="dg-sub-focal">+ Full control, minimal footprint &amp; SBOMs</text>
+      <text x="36" y="214" class="dg-sub">− Ongoing build maintenance ("Yocto tax")</text>
+      <rect x="340" y="132" width="300" height="96" rx="6" class="dg-mask"/>
+      <rect x="340" y="132" width="300" height="96" rx="6" class="dg-node"/>
+      <text x="356" y="154" class="dg-tag">D · MANAGED EMBEDDED + CLOUD</text>
+      <text x="356" y="176" class="dg-name">Torizon · LmP · Avocado · balena</text>
+      <text x="356" y="196" class="dg-sub">+ Yocto rigor without a large OS team</text>
+      <text x="356" y="214" class="dg-sub">− Check vendor lock-in &amp; exit path early</text>
+      <line x1="20" y1="244" x2="640" y2="244" class="dg-rule"/>
+      <rect x="20" y="256" width="14" height="10" rx="2" class="dg-focal"/>
+      <text x="40" y="265" class="dg-legend">Focal: custom appliance builds</text>
+      <text x="640" y="265" text-anchor="end" class="dg-callout">Choose from hardware + operations constraints, never hype.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Every quadrant works when matched to the team.</strong> A disciplined automated Ubuntu fleet beats an unmaintained custom distro every day.</figcaption>
+</figure>
+
 ---
 
 ## Layers 2 and 3: How your application gets onto the robot
@@ -157,6 +249,53 @@ These five questions matter more than which tool you pick:
 3. **Who decides when to update?** Your cloud, a fleet manager, or the person standing next to a robot mid-shift?
 4. **How many computers are in one robot**, and must they update together?
 5. **How much bandwidth do you have?** Do you need delta updates, resumable downloads, or offline USB/local-server updates?
+
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 03 · Atomic OS recovery</p>
+    <p class="diagram-heading">How A/B root partitions survive a power cut mid-update</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 256" role="img" aria-labelledby="pl3-ab-update-title pl3-ab-update-desc">
+      <title id="pl3-ab-update-title">A/B partition update and automatic bootloader fallback</title>
+      <desc id="pl3-ab-update-desc">While Slot A runs active OS v1 untouched, the updater streams v2 into inactive Slot B; on reboot, a focal boot health check confirms v2 works or falls back automatically to Slot A.</desc>
+      <defs>
+        <pattern id="pl3-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+        <marker id="pl3-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-arrow"/></marker>
+        <marker id="pl3-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-arrow-accent"/></marker>
+      </defs>
+      <rect width="660" height="256" class="dg-bg"/>
+      <rect width="660" height="256" fill="url(#pl3-dots)" opacity="0.55"/>
+      <path d="M 156,92 H 196 Q 204,92 204,84 V 68 Q 204,60 212,60 H 236" class="dg-line" marker-end="url(#pl3-arrow)"/>
+      <path d="M 156,128 H 196 Q 204,128 204,136 V 156 Q 204,164 212,164 H 236" class="dg-line-accent" marker-end="url(#pl3-arrow-accent)"/>
+      <line x1="428" y1="164" x2="476" y2="164" class="dg-line-accent" marker-end="url(#pl3-arrow-accent)"/>
+      <path d="M 558,136 V 68 Q 558,60 550,60 H 428" class="dg-line-dashed" marker-end="url(#pl3-arrow)"/>
+      <rect x="444" y="90" width="104" height="14" rx="2" class="dg-mask"/>
+      <text x="496" y="100" text-anchor="middle" class="dg-edge">FAIL → FALLBACK</text>
+      <rect x="20" y="80" width="136" height="64" rx="6" class="dg-mask"/>
+      <rect x="20" y="80" width="136" height="64" rx="6" class="dg-node"/>
+      <text x="88" y="106" text-anchor="middle" class="dg-name">Bootloader</text>
+      <text x="88" y="124" text-anchor="middle" class="dg-sub">boot count &amp; slot</text>
+      <rect x="236" y="32" width="192" height="56" rx="6" class="dg-mask"/>
+      <rect x="236" y="32" width="192" height="56" rx="6" class="dg-node"/>
+      <text x="332" y="56" text-anchor="middle" class="dg-name">Slot A · OS v1 (known good)</text>
+      <text x="332" y="74" text-anchor="middle" class="dg-sub">untouched during download</text>
+      <rect x="236" y="136" width="192" height="56" rx="6" class="dg-mask"/>
+      <rect x="236" y="136" width="192" height="56" rx="6" class="dg-focal"/>
+      <text x="332" y="160" text-anchor="middle" class="dg-name-focal">Slot B · OS v2 (trial boot)</text>
+      <text x="332" y="178" text-anchor="middle" class="dg-sub-focal">written in background</text>
+      <rect x="476" y="136" width="164" height="56" rx="6" class="dg-mask"/>
+      <rect x="476" y="136" width="164" height="56" rx="6" class="dg-focal"/>
+      <text x="558" y="160" text-anchor="middle" class="dg-name-focal">Health check</text>
+      <text x="558" y="178" text-anchor="middle" class="dg-sub-focal">marks Slot B good</text>
+      <line x1="20" y1="214" x2="640" y2="214" class="dg-rule"/>
+      <rect x="20" y="226" width="14" height="10" rx="2" class="dg-focal"/>
+      <text x="40" y="235" class="dg-legend">Focal: trial boot &amp; commit gate</text>
+      <text x="640" y="235" text-anchor="end" class="dg-callout">Plan disk partitions before robot #1 ships.</text>
+    </svg>
+  </div>
+  <figcaption><strong>No half-upgraded robots.</strong> If power dies while writing Slot B—or if OS v2 fails to come online—Slot A is still intact and ready to boot.</figcaption>
+</figure>
 
 ---
 

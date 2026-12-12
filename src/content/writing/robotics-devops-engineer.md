@@ -5,7 +5,7 @@ description: What does a Robotics DevOps Engineer do? A field FAQ on skills, ROS
 summary: Twelve practical answers on skills, ROS 2, Linux, OTA updates, career paths, and hiring.
 group: role-and-career
 author: Ragesh Ramachandran
-order: 6
+order: 8
 faq:
 - question: What is a Robotics DevOps Engineer?
   answer: 'A Robotics DevOps Engineer builds and runs the systems that move robot software from Git onto real hardware safely and repeatably: automated builds, simulation and bench tests, versioned packaging, staged over-the-air (OTA) updates, fleet monitoring, and fast rollback when an update goes wrong.'
@@ -63,6 +63,49 @@ You sit right between three groups who often speak different languages:
 
 Your job is not to write the SLAM algorithm or design the PCB. Your job is to make sure that when a robot stops behaving after a release, the team can answer three questions in under two minutes: **What exact version is running? What changed? How do we get this robot back to work safely?**
 
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 01 · Organizational bridge</p>
+    <p class="diagram-heading">Robotics DevOps connects three teams that speak different languages</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 256" role="img" aria-labelledby="rd1-bridge-role-title rd1-bridge-role-desc">
+      <title id="rd1-bridge-role-title">Robotics DevOps bridging autonomy software, embedded hardware, and field operations</title>
+      <desc id="rd1-bridge-role-desc">Robotics Software, Hardware and Embedded, and Field Operations connect through focal Robotics DevOps, which owns CI builds, HIL verification, staged OTA rollouts, and two-minute rollback clarity.</desc>
+      <defs>
+        <pattern id="rd1-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+        <marker id="rd1-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-arrow-accent"/></marker>
+      </defs>
+      <rect width="660" height="256" class="dg-bg"/>
+      <rect width="660" height="256" fill="url(#rd1-dots)" opacity="0.55"/>
+      <path d="M 110,84 V 104 Q 110,112 118,112 H 212 Q 220,112 220,120 V 136" class="dg-line-accent" marker-end="url(#rd1-arrow-accent)"/>
+      <line x1="330" y1="84" x2="330" y2="136" class="dg-line-accent" marker-end="url(#rd1-arrow-accent)"/>
+      <path d="M 550,84 V 104 Q 550,112 542,112 H 448 Q 440,112 440,120 V 136" class="dg-line-accent" marker-end="url(#rd1-arrow-accent)"/>
+      <rect x="20" y="28" width="180" height="56" rx="6" class="dg-mask"/>
+      <rect x="20" y="28" width="180" height="56" rx="6" class="dg-node"/>
+      <text x="110" y="52" text-anchor="middle" class="dg-name">Robotics Software</text>
+      <text x="110" y="70" text-anchor="middle" class="dg-sub">SLAM, Nav2 &amp; control</text>
+      <rect x="240" y="28" width="180" height="56" rx="6" class="dg-mask"/>
+      <rect x="240" y="28" width="180" height="56" rx="6" class="dg-node"/>
+      <text x="330" y="52" text-anchor="middle" class="dg-name">Hardware &amp; Embedded</text>
+      <text x="330" y="70" text-anchor="middle" class="dg-sub">SOMs, sensors &amp; CAN</text>
+      <rect x="460" y="28" width="180" height="56" rx="6" class="dg-mask"/>
+      <rect x="460" y="28" width="180" height="56" rx="6" class="dg-node"/>
+      <text x="550" y="52" text-anchor="middle" class="dg-name">Field Operations</text>
+      <text x="550" y="70" text-anchor="middle" class="dg-sub">customer floors &amp; SLAs</text>
+      <rect x="136" y="136" width="388" height="64" rx="6" class="dg-mask"/>
+      <rect x="136" y="136" width="388" height="64" rx="6" class="dg-focal"/>
+      <text x="330" y="162" text-anchor="middle" class="dg-name-focal">Robotics DevOps / Release Infrastructure</text>
+      <text x="330" y="182" text-anchor="middle" class="dg-sub-focal">CI + HIL benches · digest OTA · fleet telemetry · fast rollback</text>
+      <line x1="20" y1="216" x2="640" y2="216" class="dg-rule"/>
+      <rect x="20" y="228" width="14" height="10" rx="2" class="dg-focal"/>
+      <text x="40" y="237" class="dg-legend">Focal: turns lab code into dependable field releases</text>
+      <text x="640" y="237" text-anchor="end" class="dg-callout">Version + diff + rollback in under two minutes.</text>
+    </svg>
+  </div>
+  <figcaption><strong>One shared release contract.</strong> Instead of three teams guessing across Slack during an outage, everyone looks at the same versioned artifact, hardware revision, and health signal.</figcaption>
+</figure>
+
 ---
 
 ## How is a Robotics DevOps Engineer different from a Cloud DevOps Engineer?
@@ -110,6 +153,45 @@ If I were learning the job from scratch today, I would learn them in this exact 
 5. **Provisioning and infrastructure as code:** **Ansible** for configuring robots from a blank disk without human drift, and **Terraform** for repeatable cloud/on-prem servers. On the 1,500+ robot fleet I led, Ansible + Terraform did far more daily heavy lifting than any trendy orchestrator.
 6. **Monitoring, robot data, and delivery metrics:** Prometheus + Grafana + Loki for system/fleet health, `rosbag2` / MCAP + Foxglove for robot-level debugging, and tracking [DORA metrics](https://dora.dev/) across releases.
 
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 02 · Learning roadmap</p>
+    <p class="diagram-heading">Build the skill stack from Linux internals up—never top-down</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 328" role="img" aria-labelledby="rd2-skill-stack-title rd2-skill-stack-desc">
+      <title id="rd2-skill-stack-title">Six-layer Robotics DevOps skill progression from Linux internals to fleet observability</title>
+      <desc id="rd2-skill-stack-desc">Six stacked skill layers starting at focal foundation L1 Linux internals and networking, followed by L2 Git and colcon, L3 Edge/GPU containers, L4 ROS 2 and DDS QoS, L5 Ansible and Terraform, and L6 Fleet observability.</desc>
+      <defs>
+        <pattern id="rd2-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+      </defs>
+      <rect width="660" height="328" class="dg-bg"/>
+      <rect width="660" height="328" fill="url(#rd2-dots)" opacity="0.55"/>
+      <text x="48" y="32" text-anchor="middle" class="dg-tag">FLEET</text>
+      <line x1="48" y1="44" x2="48" y2="256" class="dg-line"/>
+      <polygon points="44,48 52,48 48,40" class="dg-arrow"/>
+      <text x="48" y="274" text-anchor="middle" class="dg-tag">METAL</text>
+      <rect x="96" y="28" width="544" height="38" rx="4" class="dg-node"/>
+      <text x="112" y="51" class="dg-tag">06</text><text x="152" y="51" class="dg-name">Observability &amp; DORA</text><text x="624" y="51" text-anchor="end" class="dg-sub">Prometheus · Grafana · MCAP · Foxglove</text>
+      <rect x="96" y="70" width="544" height="38" rx="4" class="dg-node"/>
+      <text x="112" y="93" class="dg-tag">05</text><text x="152" y="93" class="dg-name">Provisioning as code</text><text x="624" y="93" text-anchor="end" class="dg-sub">Ansible for robots · Terraform for cloud</text>
+      <rect x="96" y="112" width="544" height="38" rx="4" class="dg-node"/>
+      <text x="112" y="135" class="dg-tag">04</text><text x="152" y="135" class="dg-name">ROS 2 mechanics</text><text x="624" y="135" text-anchor="end" class="dg-sub">DDS discovery · QoS · launch_testing</text>
+      <rect x="96" y="154" width="544" height="38" rx="4" class="dg-node"/>
+      <text x="112" y="177" class="dg-tag">03</text><text x="152" y="177" class="dg-name">Edge &amp; GPU containers</text><text x="624" y="177" text-anchor="end" class="dg-sub">Docker / Podman · --device · L4T</text>
+      <rect x="96" y="196" width="544" height="38" rx="4" class="dg-node"/>
+      <text x="112" y="219" class="dg-tag">02</text><text x="152" y="219" class="dg-name">Git &amp; deterministic builds</text><text x="624" y="219" text-anchor="end" class="dg-sub">colcon · CMake · rosdep · lockfiles</text>
+      <rect x="96" y="238" width="544" height="38" rx="4" class="dg-focal"/>
+      <text x="112" y="261" class="dg-tag-focal">01</text><text x="152" y="261" class="dg-name-focal">Linux &amp; networking</text><text x="624" y="261" text-anchor="end" class="dg-sub-focal">systemd · udev · /dev · subnets · routing</text>
+      <line x1="20" y1="292" x2="640" y2="292" class="dg-rule"/>
+      <rect x="20" y="304" width="14" height="10" rx="2" class="dg-focal"/>
+      <text x="40" y="313" class="dg-legend">Focal: 70% of real field debugging lives in Layer 01</text>
+      <text x="640" y="313" text-anchor="end" class="dg-callout">Each upper skill rests on the one below it.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Don't skip Layer 01.</strong> Orchestrators and dashboards won't save you when a udev permission or multicast route blocks a sensor on site.</figcaption>
+</figure>
+
 ---
 
 ## Which programming languages should a Robotics DevOps Engineer learn?
@@ -147,6 +229,61 @@ Here is what a strong Robotics DevOps Engineer does, in order:
 4. **Close the loop in CI.** Add a 20-line launch/health check that asserts subscriber message receipt (not just process startup) so that exact class of bug can never pass CI again.
 
 That loop (*contain, diagnose across layers, recover cleanly, and harden the pipeline*) is the entire job in miniature.
+
+<figure class="concept-diagram">
+  <div class="diagram-header">
+    <p class="diagram-eyebrow">Figure 03 · Incident playbook</p>
+    <p class="diagram-heading">Contain, compare at the interface, roll back, and lock the gate in CI</p>
+  </div>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 660 248" role="img" aria-labelledby="rd3-incident-loop-title rd3-incident-loop-desc">
+      <title id="rd3-incident-loop-title">Four-step Robotics DevOps incident response playbook</title>
+      <desc id="rd3-incident-loop-desc">Step 01 pauses canary promotion and saves logs, focal Step 02 compares ROS 2 topic QoS against a known-good unit, Step 03 rolls back image and config together, and Step 04 adds a CI subscriber check.</desc>
+      <defs>
+        <pattern id="rd3-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" class="dg-dot"/></pattern>
+      </defs>
+      <rect width="660" height="248" class="dg-bg"/>
+      <rect width="660" height="248" fill="url(#rd3-dots)" opacity="0.55"/>
+      <rect x="36" y="72" width="148" height="32" class="dg-zone"/>
+      <rect x="184" y="72" width="148" height="32" class="dg-focal"/>
+      <rect x="332" y="72" width="148" height="32" class="dg-zone"/>
+      <rect x="480" y="72" width="148" height="32" class="dg-zone"/>
+      <g text-anchor="middle">
+        <text x="110" y="36" class="dg-tag">01</text><line x1="110" y1="44" x2="110" y2="64" class="dg-line"/>
+        <text x="258" y="36" class="dg-tag-focal">02</text><line x1="258" y1="44" x2="258" y2="64" class="dg-line-accent"/>
+        <text x="406" y="36" class="dg-tag">03</text><line x1="406" y1="44" x2="406" y2="64" class="dg-line"/>
+        <text x="554" y="36" class="dg-tag">04</text><line x1="554" y1="44" x2="554" y2="64" class="dg-line"/>
+      </g>
+      <circle cx="110" cy="88" r="22" class="dg-mask"/><circle cx="110" cy="88" r="22" class="dg-node"/>
+      <circle cx="258" cy="88" r="22" class="dg-mask"/><circle cx="258" cy="88" r="22" class="dg-focal"/>
+      <circle cx="406" cy="88" r="22" class="dg-mask"/><circle cx="406" cy="88" r="22" class="dg-node"/>
+      <circle cx="554" cy="88" r="22" class="dg-mask"/><circle cx="554" cy="88" r="22" class="dg-node"/>
+      <g text-anchor="middle">
+        <text x="110" y="92" class="dg-tag">HOLD</text>
+        <text x="258" y="92" class="dg-tag-focal">DIFF</text>
+        <text x="406" y="92" class="dg-tag">REV</text>
+        <text x="554" y="92" class="dg-tag">TEST</text>
+        <text x="110" y="138" class="dg-name">Stop promotion</text>
+        <text x="110" y="156" class="dg-sub">freeze canary ring</text>
+        <text x="110" y="172" class="dg-sub">capture logs first</text>
+        <text x="258" y="138" class="dg-name-focal">Check boundary</text>
+        <text x="258" y="156" class="dg-sub-focal">topic info -v / hz</text>
+        <text x="258" y="172" class="dg-sub-focal">spot QoS mismatch</text>
+        <text x="406" y="138" class="dg-name">Clean rollback</text>
+        <text x="406" y="156" class="dg-sub">digest + config</text>
+        <text x="406" y="172" class="dg-sub">verify test move</text>
+        <text x="554" y="138" class="dg-name">Harden CI</text>
+        <text x="554" y="156" class="dg-sub">assert subscriber</text>
+        <text x="554" y="172" class="dg-sub">message receipt</text>
+      </g>
+      <line x1="20" y1="206" x2="640" y2="206" class="dg-rule"/>
+      <circle cx="28" cy="224" r="6" class="dg-focal"/>
+      <text x="42" y="228" class="dg-legend">Focal: interface diagnosis before blind restarts</text>
+      <text x="640" y="228" text-anchor="end" class="dg-callout">Fixed bugs stay fixed forever.</text>
+    </svg>
+  </div>
+  <figcaption><strong>Never restart away the crime scene.</strong> Grabbing <code>release.env</code> and checking topic QoS before restarting turns a mystery outage into a permanent CI regression check.</figcaption>
+</figure>
 
 ---
 
